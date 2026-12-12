@@ -10,5 +10,6 @@ Mehmet Ali Sukas'ın tüm ders materyallerinin ortak ana sayfası: https://mehme
 | Ders Özetleri | [UNITE-OZETLERI](https://github.com/mehmetalisukas/UNITE-OZETLERI) |
 | Panolar ve Etkinlik Setleri | [dkab-etkinlik-setleri](https://github.com/mehmetalisukas/dkab-etkinlik-setleri) |
 | Oyun Atölyesi | [oyun-atolyesi](https://github.com/mehmetalisukas/oyun-atolyesi) |
+| Takip Çizelgeleri ve Evraklar | bu depoda: [cizelge/](cizelge/) (6 grup, 75 form) |
 
-Dosyalar boyut nedeniyle (GitHub Pages 1 GB sınırı) kendi depolarında durur; bu depo yalnızca giriş sayfasıdır.
+Dosyalar boyut nedeniyle (GitHub Pages 1 GB sınırı) kendi depolarında durur; bu depo giriş sayfası ve takip çizelgeleri bölümünü barındırır.
