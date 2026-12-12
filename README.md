@@ -1,5 +1,7 @@
 # DKAB Ders Materyalleri
 
+## 👉 [Siteyi açmak için tıklayın](https://mehmetalisukas.github.io/dkab/)
+
 Mehmet Ali Sukas'ın tüm ders materyallerinin ortak ana sayfası: https://mehmetalisukas.github.io/dkab/
 
 | Bölüm | Depo |
