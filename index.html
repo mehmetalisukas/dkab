@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DKAB Ders Materyalleri · Mehmet Ali Sukas</title>
+<meta name="description" content="Din Kültürü, Peygamberimizin Hayatı, Kur'an-ı Kerim ve Temel Dini Bilgiler için akıllı tahta materyalleri, ders özetleri, panolar, etkinlik setleri ve oyunlar.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d2433;--mut:#667085;--bg:#f4f2ee;--line:#e4dfd5;--gold:#c9a24a}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,#1f2a44,#2d3d63);color:#fff;text-align:center;padding:38px 16px 32px;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:clamp(1.6rem,3.4vw,2.4rem);letter-spacing:.01em}
+header p{margin:8px 0 0;color:#d9deea;font-size:1rem}
+main{flex:1;width:100%;max-width:1160px;margin:0 auto;padding:30px 16px 44px}
+h2.t{text-align:center;font-size:1.25rem;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 20px 20px;text-align:center;box-shadow:0 3px 10px rgba(20,30,50,.06);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,30,50,.12)}
+.ic{width:72px;height:72px;margin:2px auto 12px;border-radius:50%;display:grid;place-items:center;font-size:2.1rem;background:var(--l)}
+.card h3{margin:0;font-size:1.15rem;color:var(--c)}
+.card p{margin:6px 0 14px;color:var(--mut);font-size:.92rem;min-height:4.2em}
+.go{margin-top:auto;display:block;text-decoration:none;font-weight:800;font-size:1rem;color:#fff;background:var(--c);border-radius:999px;padding:11px 20px}
+.go:hover,.go:focus-visible{filter:brightness(1.1)}
+.sub{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:6px;margin:0 0 16px}
+.sub a{text-decoration:none;font-size:.82rem;font-weight:700;color:var(--c);background:var(--l);border-radius:999px;padding:6px 11px}
+.sub a:hover{filter:brightness(.96)}
+.note{margin:30px auto 0;max-width:760px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:.92rem;color:#4a4231;text-align:center}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24px;border-top:1px solid var(--line);background:#fbfaf7}
+footer b{color:var(--ink)}
+</style></head><body>
+<header>
+ <h1>DKAB Ders Materyalleri</h1>
+ <p>Din Kültürü · Peygamberimizin Hayatı · Kur’an-ı Kerim · Temel Dini Bilgiler · LGS</p>
+</header>
+<main>
+ <h2 class="t">Ne arıyorsunuz?</h2>
+ <div class="grid" id="bolumler"></div>
+ <div class="note">Her bölüm kendi sayfasında açılır. Akıllı tahta dosyalarını ve oyunları indirip internet olmadan da kullanabilirsiniz.</div>
+</main>
+<footer>Hazırlayan <b>Mehmet Ali Sukas</b> · DKAB Öğretmeni</footer>
+<script>
+{
+const B='https://mehmetalisukas.github.io/';
+const BOLUM=[
+ {ad:'Akıllı Tahta',ac:'Derste tahtada açılan, etkinlikli ve animasyonlu ünite dosyaları',ic:'🖥️',c:'#2f7a57',l:'#e6f2ec',u:'akilli-tahta/',
+  alt:[['Din Kültürü','#dkab'],['Peygamberimizin Hayatı','#siyer'],['Kur’an-ı Kerim','#kuran'],['TDB','#tdb'],['LGS','#lgs']]},
+ {ad:'Ders Özetleri',ac:'Ünite ünite yazdırılabilir özet PDF’leri',ic:'📄',c:'#2b3a8c',l:'#e8eaf6',u:'UNITE-OZETLERI/',
+  alt:[['Din Kültürü','#dkab'],['Peygamberimizin Hayatı','#ph'],['Kur’an-ı Kerim','#kuran'],['TDB','#tdb'],['Lise','#lise'],['LGS','#lgs']]},
+ {ad:'Panolar ve Etkinlik Setleri',ac:'Sınıf panoları, kes-yapıştır etkinlikleri, boyama sayfaları ve 3D maketler',ic:'✂️',c:'#a3392f',l:'#f8e9e7',u:'dkab-etkinlik-setleri/',
+  alt:[['Sınıf Panoları','pano/'],['Etkinlik Setleri','etkinlik/'],['Değerler Eğitimi','degerler/'],['Maket Rehberleri','maket/']]},
+ {ad:'Oyun Atölyesi',ac:'Kendi sorularınızla ders oyunları; hazır oyunlar içinde, internetsiz',ic:'🎲',c:'#6a48a6',l:'#efe9f7',u:'oyun-atolyesi/',alt:[]}
+];
+const g=document.getElementById('bolumler');
+g.innerHTML=BOLUM.map(b=>'<div class="card" style="--c:'+b.c+';--l:'+b.l+'"><div class="ic">'+b.ic+'</div><h3>'+b.ad+'</h3><p>'+b.ac+'</p>'+
+ (b.alt.length?'<div class="sub">'+b.alt.map(a=>'<a href="'+B+b.u+a[1]+'">'+a[0]+'</a>').join('')+'</div>':'')+'<a class="go" href="'+B+b.u+'">Aç →</a></div>').join('');
+}
+</script></body></html>
