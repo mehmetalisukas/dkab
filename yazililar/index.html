@@ -48,20 +48,34 @@ footer b{color:var(--ink)}
    <div class="bt">
     <a class="a" href="dkab-1donem-2yazili-senaryolar-2026-2027.pdf" target="_blank" rel="noopener">▶ Aç</a>
     <a class="i" href="dkab-1donem-2yazili-senaryolar-2026-2027.pdf" download>⬇ İndir</a>
-    <button type="button" class="p" id="paylas">↗ Paylaş</button>
+    <button type="button" class="p" data-f="dkab-1donem-2yazili-senaryolar-2026-2027.pdf" data-t="DKAB 1. Dönem 2. Yazılı Senaryo Rehberi (2026-2027)">↗ Paylaş</button>
    </div>
   </div>
  </div>
- <div class="note"><b>Aç</b> PDF'i yeni sekmede açar, <b>İndir</b> cihaza kaydeder, <b>Paylaş</b> bağlantıyı WhatsApp ve diğer uygulamalarla gönderir.<br>PDF'teki karekod okutulunca MEB'in resmî DKAB tablosu açılır.</div>
+ <div class="doc" style="margin-top:18px;--c:#2e7d32;--l:#e7f3e8">
+  <div class="ic">📘</div>
+  <div class="tx">
+   <div class="et">2. ORTAK YAZILI SINAV · ÇALIŞMA KİTAPÇIĞI</div>
+   <h3>Senaryolara Göre Konu Özeti ve Sorular</h3>
+   <p>Her senaryo için önce kutulu konu özetleri, ardından senaryodaki ağırlığa göre TYMM uyumlu sorular ve cevapları. 5, 6, 7 ve 8. sınıfların bütün senaryoları tek dosyada.</p>
+   <div class="tg"><span style="background:#2A9D8F">5. Sınıf</span><span style="background:#E76F51">6. Sınıf</span><span style="background:#7B6CF6">7. Sınıf</span><span style="background:#E9A23B">8. Sınıf</span></div>
+   <div class="bt">
+    <a class="a" href="dkab-2-yazili-senaryo-kitapcigi-2026-2027.pdf" target="_blank" rel="noopener">▶ Aç</a>
+    <a class="i" href="dkab-2-yazili-senaryo-kitapcigi-2026-2027.pdf" download>⬇ İndir</a>
+    <button type="button" class="p" data-f="dkab-2-yazili-senaryo-kitapcigi-2026-2027.pdf" data-t="DKAB 2. Yazılı Senaryo Kitapçığı: Özet ve Sorular (2026-2027)">↗ Paylaş</button>
+   </div>
+  </div>
+ </div>
+ <div class="note"><b>Aç</b> PDF'i yeni sekmede açar, <b>İndir</b> cihaza kaydeder, <b>Paylaş</b> bağlantıyı WhatsApp ve diğer uygulamalarla gönderir.<br>Senaryo rehberindeki karekod MEB'in resmî DKAB tablosunu, kitapçıktaki karekod bu sayfayı açar.</div>
 </main>
 <footer>Hazırlayan <b>Mehmet Ali Sukas</b> · DKAB Öğretmeni</footer>
 <script>
 function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2600);}
-document.getElementById('paylas').addEventListener('click',function(){
- var u=new URL('dkab-1donem-2yazili-senaryolar-2026-2027.pdf',location.href).href,ti='DKAB 1. Dönem 2. Yazılı Senaryo Rehberi (2026-2027)';
+document.querySelectorAll('button.p').forEach(function(b){b.addEventListener('click',function(){
+ var u=new URL(b.dataset.f,location.href).href,ti=b.dataset.t;
  if(navigator.share){navigator.share({title:ti,text:ti,url:u}).catch(function(){});return;}
  if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast('Bağlantı kopyalandı');}).catch(function(){});}
  window.open('https://wa.me/?text='+encodeURIComponent(ti+' '+u),'_blank','noopener');
-});
+});});
 </script><script src="/dkab-etkinlik-setleri/sayac.js"></script>
 </body></html>
