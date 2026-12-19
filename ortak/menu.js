@@ -20,10 +20,10 @@
  var gHref=ak&&(location.hash||(yol!==kok&&yol!==kok+'index.html'))?K+ak.y:K+'dkab/';
 
  var ub=e('<div id="ub" role="navigation" aria-label="Site menüsü">'+
-  (ev?'':'<a class="ub-geri" href="'+gHref+'" aria-label="Geri">← Geri</a>')+
-  '<a class="ub-ad" href="'+K+'dkab/"><i aria-hidden="true">🕌</i><span>DKAB Materyalleri'+(ak?'<small>'+ak.ad+'</small>':'')+'</span></a>'+
-  '<div class="ub-ln">'+B.map(function(b){return '<a href="'+K+b.y+'" style="--c:'+b.c+'"'+(b===ak?' class="on" aria-current="page"':'')+'><span aria-hidden="true">'+b.ic+'</span>'+b.ad+'</a>';}).join('')+'</div>'+
-  '<button type="button" class="ub-mn" aria-expanded="false" aria-controls="up">☰ Bölümler</button></div>');
+  (ev?'<span class="ub-bos"></span>':'<a class="ub-geri" href="'+gHref+'" aria-label="Geri"><b aria-hidden="true">←</b> Geri</a>')+
+  '<a class="ub-ad" href="'+K+'dkab/"><i aria-hidden="true">🕌</i><span>DKAB Materyalleri'+(ak?'<small>'+ak.ad+'</small>':'<small>Mehmet Ali Sukas</small>')+'</span></a>'+
+  (ev?'<span class="ub-bos"></span>':'<a class="ub-ev" href="'+K+'dkab/"><b aria-hidden="true">⌂</b> Ana sayfa</a>')+'</div>');
+ var ubl=e('<nav id="ubl" aria-label="Bölümler"><div class="ubl-ic">'+B.map(function(b){return '<a href="'+K+b.y+'" style="--c:'+b.c+'"'+(b===ak?' class="on" aria-current="page"':'')+'><i aria-hidden="true">'+b.ic+'</i><span>'+b.ad+'</span></a>';}).join('')+'</div></nav>');
  var ab=e('<div id="ab" role="navigation" aria-label="Hızlı menü">'+
   (ev?'<button type="button" class="ab-p"><b aria-hidden="true">↗</b>Paylaş</button>':'<a href="'+gHref+'" class="ab-g"><b aria-hidden="true">←</b>Geri</a>')+
   '<a href="'+K+'dkab/"><b aria-hidden="true">⌂</b>Ana sayfa</a>'+
@@ -35,11 +35,12 @@
   '<a class="ev'+(ev?' on':'')+'" href="'+K+'dkab/"><i aria-hidden="true">⌂</i>Ana sayfa</a></div><button type="button" class="up-kp">Kapat</button></div>');
 
  var bd=document.body;
- bd.insertBefore(ub,bd.firstChild);
+ bd.insertBefore(ubl,bd.firstChild);bd.insertBefore(ub,ubl);
+ var on=ubl.querySelector('a.on');if(on&&ubl.firstChild.scrollWidth>ubl.firstChild.clientWidth)ubl.firstChild.scrollLeft=on.offsetLeft-(ubl.firstChild.clientWidth-on.offsetWidth)/2;
  bd.appendChild(ab);bd.appendChild(ort);bd.appendChild(up);
  document.documentElement.classList.add('ub-on');
 
- var dg=[ub.querySelector('.ub-mn'),ab.querySelector('.ab-mn')];
+ var dg=[ab.querySelector('.ab-mn')];
  function ac(a){document.documentElement.classList.toggle('up-acik',a);dg.forEach(function(d){d.setAttribute('aria-expanded',a?'true':'false');});if(a){var f=up.querySelector('a');if(f)f.focus({preventScroll:true});}}
  dg.forEach(function(d){d.addEventListener('click',function(){ac(!document.documentElement.classList.contains('up-acik'));});});
  ort.addEventListener('click',function(){ac(false);});
