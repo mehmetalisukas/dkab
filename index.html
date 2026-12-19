@@ -32,6 +32,7 @@ footer b{color:var(--ink)}
 @media(min-width:620px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr);gap:22px}}
 @media(max-width:619px){.card{padding:20px 16px 16px}.card .ic{width:60px;height:60px;font-size:1.8rem;margin-bottom:8px}.card p{min-height:0;margin-bottom:12px}.sub{gap:8px}}
+.sub .kir{flex-basis:100%;height:0}
 </style>
 </head><body>
 <header>
@@ -52,7 +53,8 @@ const BOLUM=[
   alt:[['Din Kültürü','#dkab'],['Peygamberimizin Hayatı','#siyer'],['Kur’an-ı Kerim','#kuran'],['TDB','#tdb'],['LGS','#lgs']]},
  {ad:'Ders Özetleri ve Testleri',ac:'Ünite özetleri, kazanım ve ünite testleri',ic:'📄',c:'#323F85',l:'#DCE0F5',u:'UNITE-OZETLERI/',
   alt:[['Din Kültürü','#dkab'],['Peygamberimizin Hayatı','#ph'],['Kur’an-ı Kerim','#kuran'],['TDB','#tdb'],['Lise','#lise'],['LGS','#lgs']]},
- {ad:'Sınavlar ve Yazılılar',ac:'Ortak yazılı sınav senaryoları ve sınava hazırlık belgeleri',ic:'🗂️',c:'#374DA4',l:'#DDE5FA',u:'dkab/yazililar/',alt:[]},
+ {ad:'Sınavlar',ac:'Ortak yazılı sınav senaryoları, konu özetleri ve örnek sorular',ic:'🗂️',c:'#374DA4',l:'#DDE5FA',u:'dkab/yazililar/',
+  alt:[['Senaryo Rehberi','#rehber'],['Çalışma Kitapçığı','#kitapcik'],['',''],['5. Sınıf','#s5'],['6. Sınıf','#s6'],['7. Sınıf','#s7'],['8. Sınıf','#s8']]},
  {ad:'Panolar ve Etkinlik Setleri',ac:'Sınıf panoları, kes-yapıştır etkinlikleri, boyama sayfaları ve 3D maketler',ic:'✂️',c:'#9A4038',l:'#F8DEDB',u:'dkab-etkinlik-setleri/',
   alt:[['Sınıf Panoları','pano/'],['Etkinlik Setleri','etkinlik/'],['Değerler Eğitimi','degerler/'],['Maket Rehberleri','maket/']]},
  {ad:'Takip Çizelgeleri ve Evraklar',ac:'Kur’an ezber, ders içi, ödev, öğretmen evrakı, sınıf rehberliği ve disiplin tutanakları; PDF, Word, Excel',ic:'📋',c:'#274F84',l:'#DCE8F8',u:'dkab/cizelge/',
@@ -61,7 +63,7 @@ const BOLUM=[
 ];
 const g=document.getElementById('bolumler');
 g.innerHTML=BOLUM.map(b=>'<div class="card" style="--c:'+b.c+';--l:'+b.l+'"><div class="ic">'+b.ic+'</div><h3>'+b.ad+'</h3><p>'+b.ac+'</p>'+
- (b.alt.length?'<div class="sub">'+b.alt.map(a=>'<a href="'+B+b.u+a[1]+'">'+a[0]+'</a>').join('')+'</div>':'')+'<a class="go" href="'+B+b.u+'">Aç →</a></div>').join('');
+ (b.alt.length?'<div class="sub">'+b.alt.map(a=>a[0]?'<a href="'+B+b.u+a[1]+'">'+a[0]+'</a>':'<i class="kir"></i>').join('')+'</div>':'')+'<a class="go" href="'+B+b.u+'">Aç →</a></div>').join('');
 }
 </script><script src="/dkab/ortak/menu.js" defer></script>
 </body></html>

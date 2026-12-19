@@ -6,7 +6,7 @@
  var B=[
   {y:'akilli-tahta/',ad:'Akıllı Tahta',ic:'🖥️',c:'#347557'},
   {y:'UNITE-OZETLERI/',ad:'Özetler ve Testler',ic:'📄',c:'#323F85'},
-  {y:'dkab/yazililar/',ad:'Sınavlar ve Yazılılar',ic:'🗂️',c:'#374DA4'},
+  {y:'dkab/yazililar/',ad:'Sınavlar',ic:'🗂️',c:'#374DA4'},
   {y:'dkab-etkinlik-setleri/',ad:'Panolar ve Etkinlikler',ic:'✂️',c:'#9A4038'},
   {y:'dkab/cizelge/',ad:'Çizelgeler ve Evraklar',ic:'📋',c:'#274F84'},
   {y:'oyun-atolyesi/',ad:'Oyun Atölyesi',ic:'🧩',c:'#624497'}

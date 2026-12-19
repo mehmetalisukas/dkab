@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sınavlar ve Yazılılar · Mehmet Ali Sukas</title>
+<title>Sınavlar · Mehmet Ali Sukas</title>
 <meta name="description" content="DKAB ortak yazılı sınav senaryoları ve sınava hazırlık belgeleri.">
 <style>
 *{box-sizing:border-box}
@@ -14,7 +14,7 @@ main{flex:1;width:100%;max-width:min(1700px,94vw);margin:0 auto;padding:clamp(16
 .bc a{color:#2B3346;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 20px}
 .bc a.gb{background:#2B3346;color:#fff;border-color:#2B3346;margin-right:8px}.bc span{color:#b9b1a2}.bc b{padding:9px 6px}
 .ayr{text-align:center;color:var(--mut);font-weight:800;font-size:.85rem;letter-spacing:.12em;margin:4px 0 14px}
-.doc{background:#fff;border:1px solid var(--line);border-top:7px solid var(--c);border-radius:18px;padding:22px;box-shadow:0 3px 10px rgba(20,30,50,.06);display:flex;gap:22px;align-items:center}
+.doc{scroll-margin-top:84px;background:#fff;border:1px solid var(--line);border-top:7px solid var(--c);border-radius:18px;padding:22px;box-shadow:0 3px 10px rgba(20,30,50,.06);display:flex;gap:22px;align-items:center}
 .doc .ic{width:76px;height:76px;flex:none;border-radius:50%;background:var(--l);display:grid;place-items:center;font-size:2.2rem}
 .doc .tx{flex:1}
 .doc .et{font-weight:800;color:var(--c);font-size:.85rem;letter-spacing:.04em}
@@ -99,13 +99,13 @@ footer b{color:var(--ink)}
 </style>
 </head><body>
 <header>
- <h1>Sınavlar ve Yazılılar</h1>
+ <h1>Sınavlar</h1>
  <p>Ortak yazılı sınav senaryoları ve sınava hazırlık belgeleri</p>
 </header>
 <main>
- <nav class="bc"><a class="gb" href="../" onclick="if(history.length>1&&document.referrer){history.back();return false}">← Geri</a><a href="../">⌂ Ana sayfa</a><span>›</span><b>Sınavlar ve Yazılılar</b></nav>
+ <nav class="bc"><a class="gb" href="../" onclick="if(history.length>1&&document.referrer){history.back();return false}">← Geri</a><a href="../">⌂ Ana sayfa</a><span>›</span><b>Sınavlar</b></nav>
  <div class="ayr">— 2026-2027 · 1. DÖNEM —</div>
- <div class="doc">
+ <div class="doc" id="rehber">
   <div class="ic">🗂️</div>
   <div class="tx">
    <div class="et">2. ORTAK YAZILI SINAV</div>
@@ -119,7 +119,7 @@ footer b{color:var(--ink)}
    </div>
   </div>
  </div>
- <div class="doc" style="margin-top:18px;--c:#347737;--l:#DCF2DD">
+ <div class="doc" id="kitapcik" style="margin-top:18px;--c:#347737;--l:#DCF2DD">
   <div class="ic">📘</div>
   <div class="tx">
    <div class="et">2. ORTAK YAZILI SINAV · ÇALIŞMA KİTAPÇIĞI</div>
@@ -164,4 +164,7 @@ document.querySelectorAll('.gt button').forEach(function(b){b.addEventListener('
 </script>
 <script src="/dkab-etkinlik-setleri/sayac.js" defer></script>
 <script src="/dkab/ortak/menu.js" defer></script>
+<script>
+(function(){var m=/^#s([5-8])$/.exec(location.hash);if(!m)return;var b=document.querySelector('.gt button[data-g="'+m[1]+'"]');if(b){b.click();setTimeout(function(){var k=document.querySelector('#kitapcik .sn')||document.getElementById('kitapcik');if(k){k.style.scrollMarginTop='84px';k.scrollIntoView({block:'start'});};},60);}})();
+</script>
 </body></html>
