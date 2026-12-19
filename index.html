@@ -4,11 +4,11 @@
 <meta name="description" content="Din Kültürü, Peygamberimizin Hayatı, Kur'an-ı Kerim ve Temel Dini Bilgiler için akıllı tahta materyalleri, ders özetleri, panolar, etkinlik setleri ve oyunlar.">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#1d2433;--mut:#667085;--bg:#f4f2ee;--line:#e4dfd5;--gold:#B0904F}
+:root{--ink:#1d2433;--mut:#667085;--bg:#f4f2ee;--line:#e4dfd5;--gold:#A88536}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
 header{background:linear-gradient(135deg,#2B3346,#3B4560);color:#fff;text-align:center;padding:38px 16px 32px;border-bottom:4px solid var(--gold)}
 header h1{margin:0;font-size:clamp(1.6rem,3.4vw,2.4rem);letter-spacing:.01em}
-header p{margin:8px 0 0;color:#d9deea;font-size:1rem}
+header p{margin:8px 0 0;color:#CCD5EA;font-size:1rem}
 main{flex:1;width:100%;max-width:1160px;margin:0 auto;padding:30px 16px 44px}
 h2.t{text-align:center;font-size:1.25rem;margin:0 0 20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
@@ -48,16 +48,16 @@ footer b{color:var(--ink)}
 {
 const B='https://mehmetalisukas.github.io/';
 const BOLUM=[
- {ad:'Akıllı Tahta',ac:'Derste tahtada açılan, etkinlikli ve animasyonlu ünite dosyaları',ic:'🖥️',c:'#5E8C6A',l:'#e6f2ec',u:'akilli-tahta/',
+ {ad:'Akıllı Tahta',ac:'Derste tahtada açılan, etkinlikli ve animasyonlu ünite dosyaları',ic:'🖥️',c:'#347557',l:'#DBF1E6',u:'akilli-tahta/',
   alt:[['Din Kültürü','#dkab'],['Peygamberimizin Hayatı','#siyer'],['Kur’an-ı Kerim','#kuran'],['TDB','#tdb'],['LGS','#lgs']]},
- {ad:'Ders Özetleri ve Testleri',ac:'Ünite özetleri, kazanım ve ünite testleri',ic:'📄',c:'#4C5793',l:'#e8eaf6',u:'UNITE-OZETLERI/',
+ {ad:'Ders Özetleri ve Testleri',ac:'Ünite özetleri, kazanım ve ünite testleri',ic:'📄',c:'#323F85',l:'#DCE0F5',u:'UNITE-OZETLERI/',
   alt:[['Din Kültürü','#dkab'],['Peygamberimizin Hayatı','#ph'],['Kur’an-ı Kerim','#kuran'],['TDB','#tdb'],['Lise','#lise'],['LGS','#lgs']]},
- {ad:'Sınavlar ve Yazılılar',ac:'Ortak yazılı sınav senaryoları ve sınava hazırlık belgeleri',ic:'🗂️',c:'#5D6DAC',l:'#e9eefb',u:'dkab/yazililar/',alt:[]},
- {ad:'Panolar ve Etkinlik Setleri',ac:'Sınıf panoları, kes-yapıştır etkinlikleri, boyama sayfaları ve 3D maketler',ic:'✂️',c:'#A65C55',l:'#f8e9e7',u:'dkab-etkinlik-setleri/',
+ {ad:'Sınavlar ve Yazılılar',ac:'Ortak yazılı sınav senaryoları ve sınava hazırlık belgeleri',ic:'🗂️',c:'#374DA4',l:'#DDE5FA',u:'dkab/yazililar/',alt:[]},
+ {ad:'Panolar ve Etkinlik Setleri',ac:'Sınıf panoları, kes-yapıştır etkinlikleri, boyama sayfaları ve 3D maketler',ic:'✂️',c:'#9A4038',l:'#F8DEDB',u:'dkab-etkinlik-setleri/',
   alt:[['Sınıf Panoları','pano/'],['Etkinlik Setleri','etkinlik/'],['Değerler Eğitimi','degerler/'],['Maket Rehberleri','maket/']]},
- {ad:'Takip Çizelgeleri ve Evraklar',ac:'Kur’an ezber, ders içi, ödev, öğretmen evrakı, sınıf rehberliği ve disiplin tutanakları; PDF, Word, Excel',ic:'📋',c:'#49668D',l:'#e8eff8',u:'dkab/cizelge/',
+ {ad:'Takip Çizelgeleri ve Evraklar',ac:'Kur’an ezber, ders içi, ödev, öğretmen evrakı, sınıf rehberliği ve disiplin tutanakları; PDF, Word, Excel',ic:'📋',c:'#274F84',l:'#DCE8F8',u:'dkab/cizelge/',
   alt:[['Kur’an-ı Kerim','#g1'],['Ders İçi','#g2'],['Ödev ve Kitap','#g3'],['Öğretmen Evrakı','#g4'],['Sınıf Rehberliği','#g5'],['Disiplin Tutanakları','#g6']]},
- {ad:'Oyun Atölyesi',ac:'Kendi sorularınızla ders oyunları; hazır oyunlar içinde, internetsiz',ic:'🧩',c:'#7D68A2',l:'#efe9f7',u:'oyun-atolyesi/',alt:[]}
+ {ad:'Oyun Atölyesi',ac:'Kendi sorularınızla ders oyunları; hazır oyunlar içinde, internetsiz',ic:'🧩',c:'#624497',l:'#E8DDF6',u:'oyun-atolyesi/',alt:[]}
 ];
 const g=document.getElementById('bolumler');
 g.innerHTML=BOLUM.map(b=>'<div class="card" style="--c:'+b.c+';--l:'+b.l+'"><div class="ic">'+b.ic+'</div><h3>'+b.ad+'</h3><p>'+b.ac+'</p>'+

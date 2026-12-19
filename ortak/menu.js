@@ -4,12 +4,12 @@
  if(window.__dkabMenu)return;window.__dkabMenu=1;
  var K='https://mehmetalisukas.github.io/';
  var B=[
-  {y:'akilli-tahta/',ad:'Akıllı Tahta',ic:'🖥️',c:'#5E8C6A'},
-  {y:'UNITE-OZETLERI/',ad:'Özetler ve Testler',ic:'📄',c:'#4C5793'},
-  {y:'dkab/yazililar/',ad:'Sınavlar ve Yazılılar',ic:'🗂️',c:'#5D6DAC'},
-  {y:'dkab-etkinlik-setleri/',ad:'Panolar ve Etkinlikler',ic:'✂️',c:'#A65C55'},
-  {y:'dkab/cizelge/',ad:'Çizelgeler ve Evraklar',ic:'📋',c:'#49668D'},
-  {y:'oyun-atolyesi/',ad:'Oyun Atölyesi',ic:'🧩',c:'#7D68A2'}
+  {y:'akilli-tahta/',ad:'Akıllı Tahta',ic:'🖥️',c:'#347557'},
+  {y:'UNITE-OZETLERI/',ad:'Özetler ve Testler',ic:'📄',c:'#323F85'},
+  {y:'dkab/yazililar/',ad:'Sınavlar ve Yazılılar',ic:'🗂️',c:'#374DA4'},
+  {y:'dkab-etkinlik-setleri/',ad:'Panolar ve Etkinlikler',ic:'✂️',c:'#9A4038'},
+  {y:'dkab/cizelge/',ad:'Çizelgeler ve Evraklar',ic:'📋',c:'#274F84'},
+  {y:'oyun-atolyesi/',ad:'Oyun Atölyesi',ic:'🧩',c:'#624497'}
  ];
  var yol=location.pathname.toLowerCase(),ak=null;
  B.forEach(function(b){if(yol.indexOf('/'+b.y.toLowerCase())===0)ak=b;});

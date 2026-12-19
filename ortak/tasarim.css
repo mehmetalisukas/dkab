@@ -1,7 +1,7 @@
 /* DKAB Materyalleri · ortak tasarım
    Mat renkler · 3B düğmeler · animasyonlu kartlar · önce telefon (mobile-first)
    Bütün bölüm sayfaları bu dosyayı ve menu.js'yi kullanır. */
-:root{--mat5:#5A8F87;--mat6:#B87563;--mat7:#7A72A8;--mat8:#B0904F;--lacivert:#2B3346;--altin:#B0904F;--ub-h:56px;--ab-h:64px}
+:root{--mat5:#3E7D74;--mat6:#A65A45;--mat7:#5F56A0;--mat8:#A88536;--lacivert:#2B3346;--altin:#A88536;--ub-h:56px;--ab-h:64px}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{overflow-x:clip;-webkit-tap-highlight-color:transparent}
 img,video,iframe,svg{max-width:100%}
