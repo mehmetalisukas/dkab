@@ -76,6 +76,17 @@ html{font-size:clamp(15px,0.55vw + 11px,19px)}
 @media(min-width:1500px){.gt button{max-width:240px}.sc span{font-size:1rem}.sc a{font-size:.85rem;padding:6px 2px}}
 @media(max-width:1024px){.doc{align-items:flex-start}.bt a,.bt button{font-size:.95rem;padding:11px 6px}}
 @media(max-width:640px){.doc{align-items:center}.bc span{display:none}.bc{font-size:1rem;gap:6px}.bc a{padding:7px 14px}.bc a.gb{margin-right:0}.bc b{flex-basis:100%;text-align:center;padding:2px}}
+/* telefon öncelikli */
+@media(max-width:640px){
+ .bt{flex-direction:column;gap:8px}.bt a,.bt button{flex:none;width:100%;padding:13px 8px;font-size:1rem}
+ .gt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.gt button{max-width:none;min-width:0;font-size:.92rem;padding:12px 2px}
+ .sr{flex-direction:column;gap:9px}
+ .sc{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;margin:0}
+ .sc span{font-size:1rem;margin:0;text-align:left;line-height:1.2}.sc span i{display:inline;font-size:1rem}
+ .sc div{flex-direction:row;gap:8px;margin:0;flex:none}
+ .sc a{flex:none;min-width:86px;font-size:.95rem;padding:11px 10px;border-radius:10px}
+ .doc p{font-size:.95rem}
+}
 .note{margin:28px auto 0;max-width:100%;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:.92rem;color:#4a4231;text-align:center;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24px;border-top:1px solid var(--line);background:#fbfaf7}
@@ -142,7 +153,7 @@ document.querySelectorAll('.gt button').forEach(function(b){b.addEventListener('
  var g=b.getAttribute('data-g'),on=b.classList.contains('on');
  document.querySelectorAll('.gt button').forEach(function(x){x.classList.remove('on');});
  document.querySelectorAll('.sr').forEach(function(x){x.hidden=true;});
- if(!on){b.classList.add('on');document.getElementById('g'+g).hidden=false;}
+ if(!on){b.classList.add('on');var P=document.getElementById('g'+g);P.hidden=false;if(window.innerWidth<=640){setTimeout(function(){P.scrollIntoView({behavior:'smooth',block:'nearest'});},60);}}
  document.getElementById('gh').hidden=!on?true:false;
 });});
 </script>
