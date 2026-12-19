@@ -9,7 +9,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
 header{background:linear-gradient(135deg,#1f2a44,#2d3d63);color:#fff;text-align:center;padding:34px 16px 30px;border-bottom:4px solid var(--gold)}
 header h1{margin:0;font-size:clamp(1.5rem,3.2vw,2.2rem)}
 header p{margin:8px 0 0;color:#d9deea;font-size:1rem}
-main{flex:1;width:100%;max-width:1000px;margin:0 auto;padding:28px 16px 40px}
+main{flex:1;width:100%;max-width:min(1700px,94vw);margin:0 auto;padding:clamp(16px,2.5vw,32px) clamp(10px,2vw,24px) 40px;box-sizing:border-box}
 .bc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:0 auto 24px;font-weight:800;font-size:1.2rem}
 .bc a{color:#1f2a44;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 20px}
 .bc a.gb{background:#1f2a44;color:#fff;border-color:#1f2a44;margin-right:8px}.bc span{color:#b9b1a2}.bc b{padding:9px 6px}
@@ -67,7 +67,16 @@ main{flex:1;width:100%;max-width:1000px;margin:0 auto;padding:28px 16px 40px}
 @keyframes nabiz{0%,100%{opacity:.55}50%{opacity:1}}
 .gh{animation:nabiz 2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.sr .sc,.gh{animation:none}.sc:hover,.gt button:hover:not(.on),.sc a:hover{transform:none}}
-.note{margin:28px auto 0;max-width:760px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:.92rem;color:#4a4231;text-align:center;line-height:1.5}
+/* duyarlı düzen: bilgisayar, tablet, telefon */
+html{font-size:clamp(15px,0.55vw + 11px,19px)}
+.doc{padding:clamp(14px,2vw,30px);gap:clamp(12px,2vw,30px)}
+.doc .ic{width:clamp(56px,6vw,96px);height:clamp(56px,6vw,96px);font-size:clamp(1.6rem,2.6vw,2.8rem)}
+.doc h3{font-size:clamp(1.15rem,1.6vw,1.7rem)}
+.docs{display:grid;gap:22px}
+@media(min-width:1500px){.gt button{max-width:240px}.sc span{font-size:1rem}.sc a{font-size:.85rem;padding:6px 2px}}
+@media(max-width:1024px){.doc{align-items:flex-start}.bt a,.bt button{font-size:.95rem;padding:11px 6px}}
+@media(max-width:640px){.doc{align-items:center}.bc span{display:none}.bc{font-size:1rem;gap:6px}.bc a{padding:7px 14px}.bc a.gb{margin-right:0}.bc b{flex-basis:100%;text-align:center;padding:2px}}
+.note{margin:28px auto 0;max-width:100%;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:.92rem;color:#4a4231;text-align:center;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24px;border-top:1px solid var(--line);background:#fbfaf7}
 footer b{color:var(--ink)}
