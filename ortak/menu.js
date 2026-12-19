@@ -1,0 +1,54 @@
+/* DKAB Materyalleri · ortak menü
+   Üstte menü çubuğu, telefonda altta tek elle kullanılan çubuk, "Bölümler" paneli. */
+(function(){
+ if(window.__dkabMenu)return;window.__dkabMenu=1;
+ var K='https://mehmetalisukas.github.io/';
+ var B=[
+  {y:'akilli-tahta/',ad:'Akıllı Tahta',ic:'🖥️',c:'#5E8C6A'},
+  {y:'UNITE-OZETLERI/',ad:'Özetler ve Testler',ic:'📄',c:'#4C5793'},
+  {y:'dkab/yazililar/',ad:'Sınavlar ve Yazılılar',ic:'🗂️',c:'#5D6DAC'},
+  {y:'dkab-etkinlik-setleri/',ad:'Panolar ve Etkinlikler',ic:'✂️',c:'#A65C55'},
+  {y:'dkab/cizelge/',ad:'Çizelgeler ve Evraklar',ic:'📋',c:'#49668D'},
+  {y:'oyun-atolyesi/',ad:'Oyun Atölyesi',ic:'🧩',c:'#7D68A2'}
+ ];
+ var yol=location.pathname.toLowerCase(),ak=null;
+ B.forEach(function(b){if(yol.indexOf('/'+b.y.toLowerCase())===0)ak=b;});
+ var ev=yol==='/dkab/'||yol==='/dkab/index.html';
+ function e(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild;}
+ function geri(ev2){if(history.length>1&&document.referrer){ev2.preventDefault();history.back();}}
+ var kok=ak?'/'+ak.y.toLowerCase():'';
+ var gHref=ak&&(location.hash||(yol!==kok&&yol!==kok+'index.html'))?K+ak.y:K+'dkab/';
+
+ var ub=e('<div id="ub" role="navigation" aria-label="Site menüsü">'+
+  (ev?'':'<a class="ub-geri" href="'+gHref+'" aria-label="Geri">← Geri</a>')+
+  '<a class="ub-ad" href="'+K+'dkab/"><i aria-hidden="true">🕌</i><span>DKAB Materyalleri'+(ak?'<small>'+ak.ad+'</small>':'')+'</span></a>'+
+  '<div class="ub-ln">'+B.map(function(b){return '<a href="'+K+b.y+'" style="--c:'+b.c+'"'+(b===ak?' class="on" aria-current="page"':'')+'><span aria-hidden="true">'+b.ic+'</span>'+b.ad+'</a>';}).join('')+'</div>'+
+  '<button type="button" class="ub-mn" aria-expanded="false" aria-controls="up">☰ Bölümler</button></div>');
+ var ab=e('<div id="ab" role="navigation" aria-label="Hızlı menü">'+
+  (ev?'<button type="button" class="ab-p"><b aria-hidden="true">↗</b>Paylaş</button>':'<a href="'+gHref+'" class="ab-g"><b aria-hidden="true">←</b>Geri</a>')+
+  '<a href="'+K+'dkab/"><b aria-hidden="true">⌂</b>Ana sayfa</a>'+
+  '<button type="button" class="ab-mn" aria-expanded="false" aria-controls="up"><b aria-hidden="true">☰</b>Bölümler</button>'+
+  '<button type="button" class="ab-y"><b aria-hidden="true">↑</b>Yukarı</button></div>');
+ var ort=e('<div id="up-ort"></div>');
+ var up=e('<div id="up" role="dialog" aria-modal="true" aria-label="Bölümler"><div class="up-tut"></div><h2>Bölümler</h2><div class="up-gr">'+
+  B.map(function(b){return '<a href="'+K+b.y+'" style="--c:'+b.c+'"'+(b===ak?' class="on"':'')+'><i aria-hidden="true">'+b.ic+'</i>'+b.ad+'</a>';}).join('')+
+  '<a class="ev'+(ev?' on':'')+'" href="'+K+'dkab/"><i aria-hidden="true">⌂</i>Ana sayfa</a></div><button type="button" class="up-kp">Kapat</button></div>');
+
+ var bd=document.body;
+ bd.insertBefore(ub,bd.firstChild);
+ bd.appendChild(ab);bd.appendChild(ort);bd.appendChild(up);
+ document.documentElement.classList.add('ub-on');
+
+ var dg=[ub.querySelector('.ub-mn'),ab.querySelector('.ab-mn')];
+ function ac(a){document.documentElement.classList.toggle('up-acik',a);dg.forEach(function(d){d.setAttribute('aria-expanded',a?'true':'false');});if(a){var f=up.querySelector('a');if(f)f.focus({preventScroll:true});}}
+ dg.forEach(function(d){d.addEventListener('click',function(){ac(!document.documentElement.classList.contains('up-acik'));});});
+ ort.addEventListener('click',function(){ac(false);});
+ up.querySelector('.up-kp').addEventListener('click',function(){ac(false);});
+ document.addEventListener('keydown',function(k){if(k.key==='Escape')ac(false);});
+ [ub.querySelector('.ub-geri'),ab.querySelector('.ab-g')].forEach(function(a){if(a)a.addEventListener('click',geri);});
+ var pb=ab.querySelector('.ab-p');
+ if(pb)pb.addEventListener('click',function(){var u=K+'dkab/',t='DKAB Ders Materyalleri';
+  if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});return;}
+  window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener');});
+ ab.querySelector('.ab-y').addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+})();
