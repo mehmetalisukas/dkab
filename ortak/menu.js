@@ -52,4 +52,6 @@
   if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});return;}
   window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener');});
  ab.querySelector('.ab-y').addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+ /* Dosya önizleme (Kapat düğmeli) ve telefonda gerçek indirme */
+ if(!window.__onizleme){var oj=document.createElement('script');oj.src='/dkab/ortak/onizleme.js';document.head.appendChild(oj);}
 })();
