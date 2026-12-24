@@ -4,13 +4,14 @@
  if(window.__dkabMenu)return;window.__dkabMenu=1;
  var K='https://mehmetalisukas.github.io/';
  var B=[
-  {y:'akilli-tahta/',ad:'Akıllı Tahta',ic:'🖥️',c:'#347557'},
-  {y:'UNITE-OZETLERI/',ad:'Özetler ve Testler',ic:'📄',c:'#323F85'},
-  {y:'dkab/yazililar/',ad:'Sınavlar',ic:'🗂️',c:'#374DA4'},
-  {y:'dkab-etkinlik-setleri/',ad:'Panolar ve Etkinlikler',ic:'✂️',c:'#9A4038'},
-  {y:'dkab/cizelge/',ad:'Çizelgeler ve Evraklar',ic:'📋',c:'#274F84'},
-  {y:'oyun-atolyesi/',ad:'Oyun Atölyesi',ic:'🧩',c:'#624497'}
+  {y:'akilli-tahta/',ad:'Akıllı Tahta',ic:'akilli-tahta',c:'#347557'},
+  {y:'UNITE-OZETLERI/',ad:'Özetler ve Testler',ic:'ozet-test',c:'#323F85'},
+  {y:'dkab/yazililar/',ad:'Sınavlar',ic:'sinav',c:'#374DA4'},
+  {y:'dkab-etkinlik-setleri/',ad:'Panolar ve Etkinlikler',ic:'pano',c:'#9A4038'},
+  {y:'dkab/cizelge/',ad:'Çizelgeler ve Evraklar',ic:'cizelge',c:'#274F84'},
+  {y:'oyun-atolyesi/',ad:'Oyun Atölyesi',ic:'oyun',c:'#624497'}
  ];
+ function rs(a){return '<img alt="" width="40" height="40" src="'+K+'dkab/ortak/simge/'+a+'.webp">';}
  var yol=location.pathname.toLowerCase(),ak=null;
  B.forEach(function(b){if(yol.indexOf('/'+b.y.toLowerCase())===0)ak=b;});
  var ev=yol==='/dkab/'||yol==='/dkab/index.html';
@@ -21,9 +22,9 @@
 
  var ub=e('<div id="ub" role="navigation" aria-label="Site menüsü">'+
   (ev?'<span class="ub-bos"></span>':'<a class="ub-geri" href="'+gHref+'" aria-label="Geri"><b aria-hidden="true">←</b> Geri</a>')+
-  '<a class="ub-ad" href="'+K+'dkab/"><i aria-hidden="true">🕌</i><span>DKAB Materyalleri'+(ak?'<small>'+ak.ad+'</small>':'<small>Mehmet Ali Sukas</small>')+'</span></a>'+
+  '<a class="ub-ad" href="'+K+'dkab/"><i aria-hidden="true">'+rs('cami')+'</i><span>DKAB Materyalleri'+(ak?'<small>'+ak.ad+'</small>':'<small>Mehmet Ali Sukas</small>')+'</span></a>'+
   (ev?'<span class="ub-bos"></span>':'<a class="ub-ev" href="'+K+'dkab/"><b aria-hidden="true">⌂</b> Ana sayfa</a>')+'</div>');
- var ubl=e('<nav id="ubl" aria-label="Bölümler"><div class="ubl-ic">'+B.map(function(b){return '<a href="'+K+b.y+'" style="--c:'+b.c+'"'+(b===ak?' class="on" aria-current="page"':'')+'><i aria-hidden="true">'+b.ic+'</i><span>'+b.ad+'</span></a>';}).join('')+'</div></nav>');
+ var ubl=e('<nav id="ubl" aria-label="Bölümler"><div class="ubl-ic">'+B.map(function(b){return '<a href="'+K+b.y+'" style="--c:'+b.c+'"'+(b===ak?' class="on" aria-current="page"':'')+'><i aria-hidden="true">'+rs(b.ic)+'</i><span>'+b.ad+'</span></a>';}).join('')+'</div></nav>');
  var ab=e('<div id="ab" role="navigation" aria-label="Hızlı menü">'+
   (ev?'<button type="button" class="ab-p"><b aria-hidden="true">↗</b>Paylaş</button>':'<a href="'+gHref+'" class="ab-g"><b aria-hidden="true">←</b>Geri</a>')+
   '<a href="'+K+'dkab/"><b aria-hidden="true">⌂</b>Ana sayfa</a>'+
@@ -31,7 +32,7 @@
   '<button type="button" class="ab-y"><b aria-hidden="true">↑</b>Yukarı</button></div>');
  var ort=e('<div id="up-ort"></div>');
  var up=e('<div id="up" role="dialog" aria-modal="true" aria-label="Bölümler"><div class="up-tut"></div><h2>Bölümler</h2><div class="up-gr">'+
-  B.map(function(b){return '<a href="'+K+b.y+'" style="--c:'+b.c+'"'+(b===ak?' class="on"':'')+'><i aria-hidden="true">'+b.ic+'</i>'+b.ad+'</a>';}).join('')+
+  B.map(function(b){return '<a href="'+K+b.y+'" style="--c:'+b.c+'"'+(b===ak?' class="on"':'')+'><i aria-hidden="true">'+rs(b.ic)+'</i>'+b.ad+'</a>';}).join('')+
   '<a class="ev'+(ev?' on':'')+'" href="'+K+'dkab/"><i aria-hidden="true">⌂</i>Ana sayfa</a></div><button type="button" class="up-kp">Kapat</button></div>');
 
  var bd=document.body;

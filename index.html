@@ -33,6 +33,11 @@ footer b{color:var(--ink)}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr);gap:22px}}
 @media(max-width:619px){.card{padding:20px 16px 16px}.card .ic{width:60px;height:60px;font-size:1.8rem;margin-bottom:8px}.card p{min-height:0;margin-bottom:12px}.sub{gap:8px}}
 .sub .kir{flex-basis:100%;height:0}
+/* çizimli kartlar */
+.card .ic{width:168px;height:168px;border-radius:26px;overflow:hidden;background:var(--l);border:4px solid #fff;box-shadow:0 0 0 3px var(--l),0 8px 16px rgba(20,30,50,.16);margin:6px auto 18px}
+.card .ic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .ic img{transform:scale(1.07)}
+@media(max-width:619px){.card .ic{width:132px;height:132px;margin-bottom:14px}}
 </style>
 <!--gorus-css--><style>.gb{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);align-items:stretch;max-width:1180px;margin-inline:auto}
 .gf{display:grid;gap:14px;text-align:left;align-content:start}.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.gf label{display:grid;gap:5px;font-weight:700}
@@ -61,20 +66,20 @@ footer b{color:var(--ink)}
 {
 const B='https://mehmetalisukas.github.io/';
 const BOLUM=[
- {ad:'Akıllı Tahta',ac:'Derste tahtada açılan, etkinlikli ve animasyonlu ünite dosyaları',ic:'🖥️',c:'#347557',l:'#DBF1E6',u:'akilli-tahta/',
+ {ad:'Akıllı Tahta',ac:'Derste tahtada açılan, etkinlikli ve animasyonlu ünite dosyaları',ic:'akilli-tahta',c:'#347557',l:'#DBF1E6',u:'akilli-tahta/',
   alt:[['Din Kültürü','#dkab'],['Peygamberimizin Hayatı','#siyer'],['Kur’an-ı Kerim','#kuran'],['TDB','#tdb'],['LGS','#lgs']]},
- {ad:'Ders Özetleri ve Testleri',ac:'Ünite özetleri, kazanım ve ünite testleri',ic:'📄',c:'#323F85',l:'#DCE0F5',u:'UNITE-OZETLERI/',
+ {ad:'Ders Özetleri ve Testleri',ac:'Ünite özetleri, kazanım ve ünite testleri',ic:'ozet-test',c:'#323F85',l:'#DCE0F5',u:'UNITE-OZETLERI/',
   alt:[['Din Kültürü','#dkab'],['Peygamberimizin Hayatı','#ph'],['Kur’an-ı Kerim','#kuran'],['TDB','#tdb'],['Lise','#lise'],['LGS','#lgs']]},
- {ad:'Sınavlar',ac:'Ortak yazılı sınav senaryoları, konu özetleri ve örnek sorular',ic:'🗂️',c:'#374DA4',l:'#DDE5FA',u:'dkab/yazililar/',
+ {ad:'Sınavlar',ac:'Ortak yazılı sınav senaryoları, konu özetleri ve örnek sorular',ic:'sinav',c:'#374DA4',l:'#DDE5FA',u:'dkab/yazililar/',
   alt:[['Senaryo Rehberi','#rehber'],['Çalışma Kitapçığı','#kitapcik'],['',''],['5. Sınıf','#s5'],['6. Sınıf','#s6'],['7. Sınıf','#s7'],['8. Sınıf','#s8']]},
- {ad:'Panolar ve Etkinlik Setleri',ac:'Sınıf panoları, kes-yapıştır etkinlikleri, boyama sayfaları ve 3D maketler',ic:'✂️',c:'#9A4038',l:'#F8DEDB',u:'dkab-etkinlik-setleri/',
+ {ad:'Panolar ve Etkinlik Setleri',ac:'Sınıf panoları, kes-yapıştır etkinlikleri, boyama sayfaları ve 3D maketler',ic:'pano',c:'#9A4038',l:'#F8DEDB',u:'dkab-etkinlik-setleri/',
   alt:[['Sınıf Panoları','pano/'],['Etkinlik Setleri','etkinlik/'],['Değerler Eğitimi','degerler/'],['Maket Rehberleri','maket/']]},
- {ad:'Takip Çizelgeleri ve Evraklar',ac:'Kur’an ezber, ders içi, ödev, öğretmen evrakı, sınıf rehberliği ve disiplin tutanakları; PDF, Word, Excel',ic:'📋',c:'#274F84',l:'#DCE8F8',u:'dkab/cizelge/',
+ {ad:'Takip Çizelgeleri ve Evraklar',ac:'Kur’an ezber, ders içi, ödev, öğretmen evrakı, sınıf rehberliği ve disiplin tutanakları; PDF, Word, Excel',ic:'cizelge',c:'#274F84',l:'#DCE8F8',u:'dkab/cizelge/',
   alt:[['Kur’an-ı Kerim','#g1'],['Ders İçi','#g2'],['Ödev ve Kitap','#g3'],['Öğretmen Evrakı','#g4'],['Sınıf Rehberliği','#g5'],['Disiplin Tutanakları','#g6']]},
- {ad:'Oyun Atölyesi',ac:'Kendi sorularınızla ders oyunları; hazır oyunlar içinde, internetsiz',ic:'🧩',c:'#624497',l:'#E8DDF6',u:'oyun-atolyesi/',alt:[['Programı indir','#indir'],['Kurulum','#kurulum'],['Yardım','#yardim'],['Yenilikler','#yenilikler']]}
+ {ad:'Oyun Atölyesi',ac:'Kendi sorularınızla ders oyunları; hazır oyunlar içinde, internetsiz',ic:'oyun',c:'#624497',l:'#E8DDF6',u:'oyun-atolyesi/',alt:[['Programı indir','#indir'],['Kurulum','#kurulum'],['Yardım','#yardim'],['Yenilikler','#yenilikler']]}
 ];
 const g=document.getElementById('bolumler');
-g.innerHTML=BOLUM.map(b=>'<div class="card" style="--c:'+b.c+';--l:'+b.l+'"><div class="ic">'+b.ic+'</div><h3>'+b.ad+'</h3><p>'+b.ac+'</p>'+
+g.innerHTML=BOLUM.map(b=>'<div class="card" style="--c:'+b.c+';--l:'+b.l+'"><div class="ic"><img alt="" width="168" height="168" src="/dkab/ortak/simge/'+b.ic+'.webp"></div><h3>'+b.ad+'</h3><p>'+b.ac+'</p>'+
  (b.alt.length?'<div class="sub">'+b.alt.map(a=>a[0]?'<a href="'+B+b.u+a[1]+'">'+a[0]+'</a>':'<i class="kir"></i>').join('')+'</div>':'')+'<a class="go" href="'+B+b.u+'">Aç →</a></div>').join('');
 }
 </script><!--gorus-js--><script>{
