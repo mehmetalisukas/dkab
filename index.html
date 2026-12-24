@@ -34,6 +34,17 @@ footer b{color:var(--ink)}
 @media(max-width:619px){.card{padding:20px 16px 16px}.card .ic{width:60px;height:60px;font-size:1.8rem;margin-bottom:8px}.card p{min-height:0;margin-bottom:12px}.sub{gap:8px}}
 .sub .kir{flex-basis:100%;height:0}
 </style>
+<!--gorus-css--><style>.gb{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);align-items:stretch;max-width:1180px;margin-inline:auto}
+.gf{display:grid;gap:14px;text-align:left;align-content:start}.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.gf label{display:grid;gap:5px;font-weight:700}
+.gf input,.gf select,.gf textarea{width:100%;font:inherit;font-weight:500;font-size:17px;color:var(--gi);background:var(--gz);border:2px solid var(--gc);border-radius:var(--gr,8px);padding:10px 12px;min-height:48px}.gf textarea{resize:vertical;display:block}
+.gf .gx{position:absolute;left:-9999px;width:1px}.gf small{font-size:15px}.gf button{min-height:50px;border:0;border-radius:var(--gr,8px);background:var(--ga);color:var(--gt);font:inherit;font-weight:800;cursor:pointer}.gf button:hover{filter:brightness(1.08)}.gf button:disabled{opacity:.6}.gf .gd{margin:0;min-height:1.5em;font-weight:700;max-width:none;text-align:center;font-size:16px}
+.gl{display:grid;gap:14px;align-content:start;max-height:440px;overflow-y:auto;text-align:left}.gl>p{margin:0}.gl blockquote{margin:0;background:var(--gz);color:var(--gi);border:2px solid var(--gc);border-radius:var(--gr,8px);padding:16px 20px;overflow-wrap:anywhere}.gl blockquote p{margin:0 0 6px;max-width:none;font-size:18px}.gl cite{font-style:normal;font-weight:700;font-size:16px}
+@media(max-width:760px){.gb{grid-template-columns:1fr}}
+
+#gorus{--gi:#1d2433;--gz:#fff;--gc:#c9c2b3;--ga:#2B3346;--gt:#fff;--gr:12px;max-width:1320px;margin:34px auto 0;background:#fff;border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:18px;padding:28px clamp(16px,3vw,36px) 26px;box-shadow:0 3px 10px rgba(20,30,50,.06);scroll-margin-top:90px}
+#gorus .gl{background:#f4f2ee;border-radius:14px;padding:18px}#gorus .gl>p{align-self:center;text-align:center;color:#4a5263}#gorus .gl:has(>p){align-content:center}
+#gorus :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style><!--/gorus-css-->
 </head><body>
 <header>
  <h1>DKAB Ders Materyalleri</h1>
@@ -43,6 +54,7 @@ footer b{color:var(--ink)}
  <h2 class="t">Ne arıyorsunuz?</h2>
  <div class="grid" id="bolumler"></div>
  <div class="note">Her bölüm kendi sayfasında açılır. Akıllı tahta dosyalarını ve oyunları indirip internet olmadan da kullanabilirsiniz.</div>
+<!--gorus-html--><section id="gorus"><h2 class="t">Görüş Defteri</h2><div id="gb"></div></section><!--/gorus-html-->
 </main>
 <footer>Hazırlayan <b>Mehmet Ali Sukas</b> · DKAB Öğretmeni</footer>
 <script>
@@ -65,5 +77,25 @@ const g=document.getElementById('bolumler');
 g.innerHTML=BOLUM.map(b=>'<div class="card" style="--c:'+b.c+';--l:'+b.l+'"><div class="ic">'+b.ic+'</div><h3>'+b.ad+'</h3><p>'+b.ac+'</p>'+
  (b.alt.length?'<div class="sub">'+b.alt.map(a=>a[0]?'<a href="'+B+b.u+a[1]+'">'+a[0]+'</a>':'<i class="kir"></i>').join('')+'</div>':'')+'<a class="go" href="'+B+b.u+'">Aç →</a></div>').join('');
 }
-</script><script src="/dkab/ortak/menu.js" defer></script>
+</script><!--gorus-js--><script>{
+const GORUS_ADRESI='https://script.google.com/macros/s/AKfycbwN3xazMhY-h_imqp1-TgdNFybOcKD-0e8K4kqpdZwIT_7YIt6IA8uKmSQR9yPOEqUM/exec';
+const G={ad:'',kim:'Öğrenci',gorus:'',durum:'',liste:GORUS_ADRESI?null:['Onayladığınız görüşler burada böyle görünecek.','En yeni görüş en üstte yer alacak.','Onayını kaldırdığınız görüş siteden de kalkacak.'].map((gorus,i)=>({ad:'Örnek',kim:['Öğrenci','Veli','Öğretmen'][i],gorus}))};
+const kac=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const gForm=()=>`<form class="gf" novalidate><div class="g2"><label>Adınız<input name="ad" maxlength="30" autocomplete="off" value="${kac(G.ad)}"></label><label>Siz kimsiniz?<select name="kim">${['Öğrenci','Veli','Öğretmen','Ziyaretçi'].map(k=>`<option${k==G.kim?' selected':''}>${k}</option>`).join('')}</select></label></div><label>Görüşünüz<textarea name="gorus" rows="4" maxlength="400">${kac(G.gorus)}</textarea></label><input class="gx" name="web" tabindex="-1" autocomplete="off" aria-hidden="true"><small>Yalnız adınızı yazın; soyadı, telefon ve okul numarası yazmayın.</small><button type="submit">Görüşümü gönder</button><p class="gd" role="status">${kac(G.durum)}</p></form>`;
+const gIc=()=>G.liste===null?'<p>Görüşler yükleniyor…</p>':G.liste.length?G.liste.map(g=>`<blockquote><p>${kac(g.gorus)}</p><cite>${kac(g.ad)}, ${kac(g.kim)}</cite></blockquote>`).join(''):'<p>Henüz yayımlanmış görüş yok. İlk görüşü siz yazın.</p>';
+const gListe=()=>`<div class="gl" tabindex="0" aria-label="Yayımlanan görüşler">${gIc()}</div>`;
+const gBolum=()=>`<div class="gb">${gForm()}${gListe()}</div>`;
+const gYaz=t=>{G.durum=t;document.querySelectorAll('.gd').forEach(e=>e.textContent=t)};
+const gGoster=()=>document.querySelectorAll('.gl').forEach(e=>e.innerHTML=gIc());
+document.addEventListener('input',e=>{const f=e.target.closest('.gf');if(f&&e.target.name in G)G[e.target.name]=e.target.value});
+document.addEventListener('submit',async e=>{const f=e.target.closest('.gf');if(!f)return;e.preventDefault();const ad=f.ad.value.trim(),gorus=f.gorus.value.trim();
+ if(!ad){gYaz('Lütfen adınızı yazın.');return f.ad.focus()}if(gorus.length<5){gYaz('Lütfen görüşünüzü birkaç kelimeyle yazın.');return f.gorus.focus()}
+ if(!GORUS_ADRESI)return gYaz('Bu bir önizleme. Görüş gönderilmedi; onay sistemi bağlanınca çalışacak.');
+ const b=f.querySelector('button');b.disabled=true;gYaz('Gönderiliyor…');
+ try{const c=await(await fetch(GORUS_ADRESI,{method:'POST',body:JSON.stringify({ad,kim:f.kim.value,gorus,web:f.web.value})})).json();if(!c.tamam)throw c.hata;G.ad=G.gorus='';f.ad.value=f.gorus.value='';gYaz('Teşekkürler. Görüşünüz öğretmenimize ulaştı, onaylanınca burada görünecek.')}
+ catch(h){gYaz(typeof h=='string'?h:'Görüşünüz gönderilemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.')}b.disabled=false});
+if(GORUS_ADRESI)fetch(GORUS_ADRESI).then(r=>r.json()).then(j=>{G.liste=j.gorusler;gGoster()}).catch(()=>{document.querySelectorAll('.gl').forEach(e=>e.innerHTML='<p>Görüşler şu anda yüklenemedi. İnternet bağlantısı gerekir.</p>')});
+document.getElementById('gb').innerHTML=gBolum();
+}</script><!--/gorus-js-->
+<script src="/dkab/ortak/menu.js" defer></script>
 </body></html>
