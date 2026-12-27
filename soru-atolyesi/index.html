@@ -2,6 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Soru Atölyesi · Mehmet Ali Sukas</title>
 <meta name="description" content="DKAB öğretmenleri için ücretsiz, internetsiz çalışan soru bankası, sınav hazırlama, optik okuma ve sınav analizi programı.">
+<link rel="icon" href="/dkab/ortak/simge/soru.webp">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#1d2433;--mut:#667085;--bg:#f4f2ee;--line:#e4dfd5;--gold:#A88536;--c:#1F6F7A;--l:#D9F0F2}
@@ -13,32 +14,32 @@ header p{margin:6px 0 0;color:#CCD5EA;font-size:1.05rem}
 .vr{display:inline-block;margin-top:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 16px;font-weight:700;font-size:.92rem;color:#F2DAA3}
 main{flex:1;width:100%;max-width:1060px;margin:0 auto;padding:26px 16px 40px}
 .ana{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
-.dg{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:104px;padding:16px;border-radius:18px;text-decoration:none;font-weight:900;font-size:1.35rem;color:#fff;background:var(--c);box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#000),0 12px 20px rgba(0,0,0,.15);transition:transform .08s,box-shadow .08s}
-.dg small{font-weight:600;font-size:.92rem;opacity:.95}.dg.b{--c:#2B3346}
+.dg{display:flex;align-items:center;justify-content:center;gap:20px;text-align:left;min-height:124px;padding:16px 20px;border-radius:18px;text-decoration:none;font-weight:900;font-size:1.35rem;color:#fff;background:var(--c);box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#000),0 12px 20px rgba(0,0,0,.15);transition:transform .08s,box-shadow .08s}
+.dg img{width:112px;height:auto;flex:none}.dg small{display:block;margin-top:2px;font-weight:600;font-size:.92rem;opacity:.95}.dg.b{--c:#2B3346}
 .dg:active{transform:translateY(5px);box-shadow:none}
 .m{background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:18px;padding:20px 22px;margin:0 0 20px;box-shadow:0 3px 10px rgba(20,30,50,.06)}
 .m h2{margin:0 0 12px;text-align:center;font-size:1.3rem;color:var(--c)}
-.oz{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.oz div{background:var(--l);border-radius:14px;padding:12px 14px;text-align:center;font-size:.95rem}.oz b{display:block;color:#134c54;font-size:1.05rem;margin-bottom:2px}
+.oz{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 14px;padding-bottom:6px}
+.oz div{background:linear-gradient(#fff,color-mix(in srgb,var(--k) 13%,#fff));border:2px solid var(--k);border-radius:16px;padding:14px 14px 16px;box-shadow:0 6px 0 color-mix(in srgb,var(--k) 70%,#000),0 10px 16px rgba(20,30,50,.12);text-align:center;font-size:.95rem}.oz img{display:block;width:96px;height:auto;margin:0 auto 6px}.oz b{display:block;color:color-mix(in srgb,var(--k) 75%,#000);font-size:1.12rem;margin-bottom:2px}
 .rs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rs img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);box-shadow:0 6px 16px rgba(20,30,50,.14)}.rs figure{margin:0}.rs figcaption{text-align:center;color:var(--mut);font-size:.9rem;margin-top:6px}
 .m ul{margin:0;padding-left:20px}.m li{margin:4px 0}
 footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24px;border-top:1px solid var(--line);background:#fbfaf7}footer b{color:var(--ink)}
-@media(max-width:700px){.ana,.rs{grid-template-columns:1fr}.oz{grid-template-columns:1fr}.m{padding:16px 14px}}
+@media(max-width:700px){.ana,.rs{grid-template-columns:1fr}.dg img{width:84px}.dg{gap:14px}.oz{grid-template-columns:1fr}.m{padding:16px 14px}}
 </style><link rel="stylesheet" href="/dkab/ortak/tasarim.css">
 </head><body>
 <header><img alt="" width="92" height="92" src="/dkab/ortak/simge/soru.webp"><h1>Soru Atölyesi</h1><p>Soru bankası · Sınav hazırlama · Optik okuma · Sınav analizi</p><span class="vr" id="vr">Sürüm 2.31</span></header>
 <main>
  <div class="ana" id="indir" style="scroll-margin-top:84px">
-  <a class="dg" data-sayac="ac" href="Soru_Atolyesi.html">Programı aç<small>Tarayıcıda hemen çalışır</small></a>
-  <a class="dg b" href="Soru_Atolyesi.html" download="Soru_Atolyesi.html" data-sayac="indir" data-onizleme="yok">İndir<small>Tek dosya, 8 MB; internetsiz çalışır</small></a>
+  <a class="dg" data-sayac="ac" href="Soru_Atolyesi.html"><img alt="" width="120" height="96" src="simge/ac.svg"><span>Programı aç<small>Tarayıcıda hemen çalışır</small></span></a>
+  <a class="dg b" href="Soru_Atolyesi.html" download="Soru_Atolyesi.html" data-sayac="indir" data-onizleme="yok"><img alt="" width="120" height="96" src="simge/indir.svg"><span>İndir<small>Tek dosya, 8 MB; internetsiz çalışır</small></span></a>
  </div>
  <section class="m"><h2>Neler yapar?</h2><div class="oz">
-  <div><b>Hazır sorular</b>5-8. sınıf kazanım ve ünite testleri, TEOG ve LGS çıkmış soruları</div>
-  <div><b>Sınav hazırlar</b>A ve B grubu, cevap anahtarı ve okunabilen cevap formuyla yazdırır</div>
-  <div><b>Kâğıt okur</b>Telefon fotoğrafı, tarayıcı ya da web kamerasıyla formu okur</div>
-  <div><b>Analiz eder</b>En çok yanlış yapılan sorular, zorluk indeksi, kazanım raporu</div>
-  <div><b>Planlar</b>Yıllık ve günlük planlar, haftanın konusu</div>
-  <div><b>Öğretmen masası</b>Sınıf listeleri, ders programı, notlar ve evrak</div></div></section>
+  <div style="--k:#B5532B"><img alt="" width="120" height="96" src="simge/banka.svg"><b>Hazır sorular</b>5-8. sınıf kazanım ve ünite testleri, TEOG ve LGS çıkmış soruları</div>
+  <div style="--k:#2C78B8"><img alt="" width="120" height="96" src="simge/hazirla.svg"><b>Sınav hazırlar</b>A ve B grubu, cevap anahtarı ve okunabilen cevap formuyla yazdırır</div>
+  <div style="--k:#1B97A0"><img alt="" width="120" height="96" src="simge/oku.svg"><b>Kâğıt okur</b>Telefon fotoğrafı, tarayıcı ya da web kamerasıyla formu okur</div>
+  <div style="--k:#D9623B"><img alt="" width="120" height="96" src="simge/sonuc.svg"><b>Analiz eder</b>En çok yanlış yapılan sorular, zorluk indeksi, kazanım raporu</div>
+  <div style="--k:#3F7F8F"><img alt="" width="120" height="96" src="simge/plan.svg"><b>Planlar</b>Yıllık ve günlük planlar, haftanın konusu</div>
+  <div style="--k:#B03A5B"><img alt="" width="120" height="96" src="simge/masa.svg"><b>Öğretmen masası</b>Sınıf listeleri, ders programı, notlar ve evrak</div></div></section>
  <section class="m"><h2>Programdan görüntüler</h2><div class="rs"><figure><img alt="Programın ana sayfası" width="1280" height="720" loading="lazy" src="ana.webp"><figcaption>Ana sayfa</figcaption></figure><figure><img alt="Sınav raporunda en çok yanlış yapılan sorular" width="1280" height="720" loading="lazy" src="rapor.webp"><figcaption>Sınav raporu (örnek sınıf)</figcaption></figure></div></section>
  <section class="m"><h2>Bilmeniz gerekenler</h2><ul>
   <li><b>Öğrenci bilgileri bilgisayarınızda kalır.</b> Sınıf listeleri ve notlar bu siteye gönderilmez.</li>
