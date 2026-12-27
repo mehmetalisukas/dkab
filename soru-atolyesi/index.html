@@ -28,9 +28,9 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24p
 </head><body>
 <header><img alt="" width="92" height="92" src="/dkab/ortak/simge/soru.webp"><h1>Soru Atölyesi</h1><p>Soru bankası · Sınav hazırlama · Optik okuma · Sınav analizi</p><span class="vr" id="vr">Sürüm 2.31</span></header>
 <main>
- <div class="ana">
-  <a class="dg" href="Soru_Atolyesi.html">Programı aç<small>Tarayıcıda hemen çalışır</small></a>
-  <a class="dg b" href="Soru_Atolyesi.html" download="Soru_Atolyesi.html" data-onizleme="yok">İndir<small>Tek dosya, 8 MB; internetsiz çalışır</small></a>
+ <div class="ana" id="indir" style="scroll-margin-top:84px">
+  <a class="dg" data-sayac="ac" href="Soru_Atolyesi.html">Programı aç<small>Tarayıcıda hemen çalışır</small></a>
+  <a class="dg b" href="Soru_Atolyesi.html" download="Soru_Atolyesi.html" data-sayac="indir" data-onizleme="yok">İndir<small>Tek dosya, 8 MB; internetsiz çalışır</small></a>
  </div>
  <section class="m"><h2>Neler yapar?</h2><div class="oz">
   <div><b>Hazır sorular</b>5-8. sınıf kazanım ve ünite testleri, TEOG ve LGS çıkmış soruları</div>
@@ -48,5 +48,6 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24p
 </main>
 <footer>Hazırlayan <b>Mehmet Ali Sukas</b> · DKAB Öğretmeni</footer>
 <script>fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{document.getElementById('vr').textContent='Sürüm '+j._lgs_tm_label}).catch(()=>{})</script>
+<script src="/dkab-etkinlik-setleri/sayac.js"></script>
 <script src="/dkab/ortak/menu.js" defer></script>
 </body></html>
