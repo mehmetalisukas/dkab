@@ -12,6 +12,7 @@ Mehmet Ali Sukas'ın tüm ders materyallerinin ortak ana sayfası: https://mehme
 | Oyun Atölyesi | [oyun-atolyesi](https://github.com/mehmetalisukas/oyun-atolyesi) |
 | Sınavlar | bu depoda: [yazililar/](yazililar/) |
 | Yıllık ve Günlük Planlar | bu depoda: [planlar/](planlar/) |
+| Soru Atölyesi | bu depoda: [soru-atolyesi/](soru-atolyesi/) |
 | Takip Çizelgeleri ve Evraklar | bu depoda: [cizelge/](cizelge/) (6 grup, 75 form) |
 
 Dosyalar boyut nedeniyle (GitHub Pages 1 GB sınırı) kendi depolarında durur; bu depo giriş sayfası ve takip çizelgeleri bölümünü barındırır.

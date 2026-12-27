@@ -10,6 +10,7 @@
   {y:'dkab-etkinlik-setleri/',ad:'Panolar ve Etkinlikler',ic:'pano',c:'#9A4038'},
   {y:'dkab/planlar/',ad:'Yıllık ve Günlük Planlar',ic:'plan',c:'#744012'},
   {y:'dkab/cizelge/',ad:'Çizelgeler ve Evraklar',ic:'cizelge',c:'#274F84'},
+  {y:'dkab/soru-atolyesi/',ad:'Soru Atölyesi',ic:'soru',c:'#1F6F7A'},
   {y:'oyun-atolyesi/',ad:'Oyun Atölyesi',ic:'oyun',c:'#624497'}
  ];
  function rs(a){return '<img alt="" width="40" height="40" src="'+K+'dkab/ortak/simge/'+a+'.webp">';}

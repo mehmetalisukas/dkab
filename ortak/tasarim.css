@@ -34,7 +34,7 @@ h1,h2,h3,h4,p,a,b,span{overflow-wrap:break-word}
 #ubl a:active{transform:translateY(5px);box-shadow:none}
 @media(hover:hover){#ubl a:not(.on):hover{filter:brightness(1.12);transform:translateY(-2px)}}
 @media(min-width:700px){
- #ubl .ubl-ic{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;max-width:1320px;margin:0 auto;overflow:visible;padding:14px 16px 18px}
+ #ubl .ubl-ic{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;max-width:1320px;margin:0 auto;overflow:visible;padding:14px 16px 18px}
  #ubl a{flex-direction:column;gap:5px;height:104px;padding:0 4px;white-space:normal;text-align:center;line-height:1.15;font-size:.84rem}
  #ubl i img{width:46px;height:46px;border-radius:12px}
 }
