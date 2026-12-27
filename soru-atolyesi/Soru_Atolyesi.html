@@ -1,5 +1,11 @@
 <!DOCTYPE html>
 <html lang="tr">
+<!--
+  SORU ATÖLYESİ  ·  (c) 2026 Mehmet Ali SUKAS  ·  Din Kültürü ve Ahlak Bilgisi Öğretmeni
+  Bu program ücretsizdir ve OLDUĞU GİBİ paylaşılabilir.
+  İçeriği değiştirilip başka bir ad altında yayınlanamaz, satılamaz; hazırlayanın adı kaldırılamaz.
+  Tüm hakları hazırlayana aittir. Emeğe saygı, kul hakkıdır.
+-->
 <head>
 <title>Soru Atölyesi</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1211,7 +1217,7 @@ body.u3nobar .bar{display:none!important}
       <button class="b3 tbtn" id="zoomBtn" aria-pressed="false"></button>
     </div>
   </footer>
-  <div class="credit">Hazırlayan: <b>Mehmet Ali SUKAS</b> · Din Kültürü ve Ahlak Bilgisi Öğretmeni · <span id="verTxt"></span></div>
+  <div class="credit">Hazırlayan: <b class="mas"></b> · Din Kültürü ve Ahlak Bilgisi Öğretmeni · <span id="verTxt"></span><br><small class="lisans" style="display:inline-block;margin-top:3px;opacity:.72">© 2026 <b class="mas"></b> · Ücretsizdir, olduğu gibi paylaşılabilir; değiştirilip başka ad altında yayınlanamaz.</small></div>
 </div>
 
 <div class="pop penpanel" id="penPanel" hidden>
@@ -1252,7 +1258,8 @@ const ADD = {"qs": {"324": {"w": 258.0, "h": 113.71, "bg": "data:image/webp;base
    Uygulama mantığı (v2)
    ========================================================= */
 /* SÜRÜM: her güncellemede ver ve build değişir; GitHub'daki version.json ile aynı olmalı */
-const APP={ver:'2.33',build:'202612272000',path:'Soru_Atolyesi.html',base:'https://mehmetalisukas.github.io/dkab/soru-atolyesi/',file:'Soru_Atolyesi.html'};
+const MAS=String.fromCharCode(77,101,104,109,101,116,32,65,108,105,32,83,85,75,65,83);
+const APP={ver:'2.34',build:'202612272100',path:'Soru_Atolyesi.html',base:'https://mehmetalisukas.github.io/dkab/soru-atolyesi/',file:'Soru_Atolyesi.html'};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const view=$('#view');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1432,7 +1439,7 @@ function homeView(){
       <div class="eyebrow">8. Sınıf · LGS Hazırlık</div>
       <h1>Din Kültürü ve<br>Ahlak Bilgisi</h1>
       <div class="sub">Çıkmış ve Örnek Sorular · 2018–2026 <span class="cver" title="${vDate(APP.build)}">Sürüm ${APP.ver}</span></div>
-      <div class="author"><span>Hazırlayan</span><b>Mehmet Ali SUKAS</b><em>Din Kültürü ve Ahlak Bilgisi Öğretmeni</em></div>
+      <div class="author"><span>Hazırlayan</span><b>${String.fromCharCode(77,101,104,109,101,116,32,65,108,105,32,83,85,75,65,83)}</b><em>Din Kültürü ve Ahlak Bilgisi Öğretmeni</em></div>
       <div class="cstats"><div><b>${LGSN}</b>LGS sorusu</div><div><b>${MEBN}</b>MEB örnek sorusu</div><div><b>${TOTAL}</b>toplam soru</div><div><b>${G.length}</b>kazanım</div></div>
     </div>
     <figure class="quote q-right"><span class="qk">Ayet-i kerime</span><blockquote>“De ki: Hiç bilenlerle bilmeyenler bir olur mu?”</blockquote><figcaption>Zümer suresi, 9. ayet</figcaption></figure>
@@ -1792,7 +1799,7 @@ h1{font-size:17pt;margin:0 0 2px;color:#16767f}h2{font-size:12.5pt;margin:16px 0
 a{color:#1f5fbf;word-break:break-all}small{color:#5b6b70}.f{margin-top:14px;font-size:9pt;color:#5b6b70;border-top:1px solid #c9d6d8;padding-top:6px}</style></head><body>
 <h1>LGS · Önemli Linkler</h1><p class="s">Resmî bağlantılar · Denetim tarihi: ${LNK.kontrol}</p>
 ${sec('Önemli Linkler',LNKX())}
-<p class="f">Taban puanlar her yıl değişir; güncel bilgi için Rota Maarif'e bakın. Hazırlayan: Mehmet Ali SUKAS · Din Kültürü ve Ahlak Bilgisi Öğretmeni</p></body></html>`;
+<p class="f">Taban puanlar her yıl değişir; güncel bilgi için Rota Maarif'e bakın. Hazırlayan: ${String.fromCharCode(77,101,104,109,101,116,32,65,108,105,32,83,85,75,65,83)} · Din Kültürü ve Ahlak Bilgisi Öğretmeni</p></body></html>`;
 }
 function mebPrint(){
   const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.append(f);
@@ -2062,7 +2069,7 @@ function hzPrModal(fresh){
 }
 function hzE(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function hzDate(){const d=new Date();return d.toLocaleDateString('tr-TR')}
-const HZBY='<p class="by">Hazırlayan: <b>Mehmet Ali SUKAS</b> · Din Kültürü ve Ahlak Bilgisi Öğretmeni</p>';
+const HZBY='<p class="by">Hazırlayan: <b>'+String.fromCharCode(77,101,104,109,101,116,32,65,108,105,32,83,85,75,65,83)+'</b> · Din Kültürü ve Ahlak Bilgisi Öğretmeni</p>';
 const HZCSS=`@page{size:A4;margin:12mm}body{font-family:Arial,"DejaVu Sans","Liberation Sans",sans-serif;color:#111;font-size:10.5pt;margin:0}
 .hd{border:1.5px solid #222;border-radius:6px;padding:6px 10px;margin-bottom:8px}.hd h1{font-size:13pt;margin:0;text-align:center}.hd .ok{text-align:center;font-size:10pt;margin:0 0 2px}
 .inf{width:100%;border-collapse:collapse;margin-top:5px;font-size:9.5pt}.inf td{border:1px solid #888;padding:5px 6px}.inf td b{white-space:nowrap}
@@ -2077,7 +2084,7 @@ const HZCSS=`@page{size:A4;margin:12mm}body{font-family:Arial,"DejaVu Sans","Lib
 function hzHead(o,pr,key){return `<div class="hd">${o.okul?`<p class="ok">${hzE(o.okul)}</p>`:''}<h1>${hzE(o.baslik)}${key?' · CEVAP ANAHTARI':''}</h1>
  ${key?`<p class="yn">Test kodu: ${pr.kod} · ${pr.l.length} soru · ${hzDate()}</p>`:`<table class="inf"><tr><td><b>Adı Soyadı:</b></td><td style="width:38%"></td><td><b>Sınıf / No:</b></td><td style="width:16%"></td><td><b>Tarih:</b></td><td style="width:14%"></td></tr></table>
  <p class="yn">${pr.l.length} soru · Her sorunun yalnız bir doğru cevabı vardır · 3 yanlış 1 doğruyu götürür · Test kodu: ${pr.kod}</p>`}</div>`}
-const HZPAG='<script>(function(){var MM=96/25.4,W=186*MM,H=273*MM-6;var src=document.querySelector(".cols");if(!src)return;var qs=[].slice.call(src.children),hd=document.querySelector(".hd"),tail=[].slice.call(document.querySelectorAll(".ck,.ofm,.ft")),by=document.querySelector(".by");if(by)by.remove();var st=document.createElement("style");st.textContent="body{width:"+W+"px}.pg{position:relative;width:"+W+"px;height:"+H+"px;overflow:hidden;break-after:page;page-break-after:always}.pg:last-child{break-after:auto;page-break-after:auto}.two{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:100%;column-gap:9mm;position:relative}.two:before{content:\'\';position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #999}.col{overflow:hidden;height:100%;position:relative}.pf{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:9.5pt;border-top:1px solid #bbb;padding-top:3px;background:#fff}";document.head.appendChild(st);var root=document.createElement("div"),pg,top,two,cols,ci;function np(){pg=document.createElement("div");pg.className="pg";root.appendChild(pg);var pf=document.createElement("div");pf.className="pf";pf.innerHTML="Hazırlayan: <b>Mehmet Ali SUKAS</b> · Din Kültürü ve Ahlak Bilgisi Öğretmeni";pg.appendChild(pf);top=document.createElement("div");pg.appendChild(top);two=document.createElement("div");two.className="two";pg.appendChild(two);cols=[0,1].map(function(){var c=document.createElement("div");c.className="col";two.appendChild(c);return c});ci=0}document.body.innerHTML="";document.body.appendChild(root);np();top.appendChild(hd);qs.forEach(function(q){var ok=false;while(!ok){two.style.height=(H-top.offsetHeight-30)+"px";var c=cols[ci];c.appendChild(q);if(c.scrollHeight<=c.clientHeight+1||c.children.length===1)ok=true;else{c.removeChild(q);if(ci===0)ci=1;else np()}}});function used(c){var l=c.lastElementChild;return l?l.offsetTop+l.offsetHeight+10:0}var u=Math.max(used(cols[0]),used(cols[1]));two.style.height=u+"px";var t=document.createElement("div");tail.forEach(function(x){t.appendChild(x)});pg.appendChild(t);if(top.offsetHeight+two.offsetHeight+t.offsetHeight>H-30){pg.removeChild(t);np();two.style.height="0px";pg.appendChild(t)}})();<\/script>';
+const HZPAG='<script>(function(){var MM=96/25.4,W=186*MM,H=273*MM-6;var src=document.querySelector(".cols");if(!src)return;var qs=[].slice.call(src.children),hd=document.querySelector(".hd"),tail=[].slice.call(document.querySelectorAll(".ck,.ofm,.ft")),by=document.querySelector(".by");if(by)by.remove();var st=document.createElement("style");st.textContent="body{width:"+W+"px}.pg{position:relative;width:"+W+"px;height:"+H+"px;overflow:hidden;break-after:page;page-break-after:always}.pg:last-child{break-after:auto;page-break-after:auto}.two{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:100%;column-gap:9mm;position:relative}.two:before{content:\'\';position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #999}.col{overflow:hidden;height:100%;position:relative}.pf{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:9.5pt;border-top:1px solid #bbb;padding-top:3px;background:#fff}";document.head.appendChild(st);var root=document.createElement("div"),pg,top,two,cols,ci;function np(){pg=document.createElement("div");pg.className="pg";root.appendChild(pg);var pf=document.createElement("div");pf.className="pf";pf.innerHTML="Hazırlayan: <b>"+String.fromCharCode(77,101,104,109,101,116,32,65,108,105,32,83,85,75,65,83)+"</b> · Din Kültürü ve Ahlak Bilgisi Öğretmeni";pg.appendChild(pf);top=document.createElement("div");pg.appendChild(top);two=document.createElement("div");two.className="two";pg.appendChild(two);cols=[0,1].map(function(){var c=document.createElement("div");c.className="col";two.appendChild(c);return c});ci=0}document.body.innerHTML="";document.body.appendChild(root);np();top.appendChild(hd);qs.forEach(function(q){var ok=false;while(!ok){two.style.height=(H-top.offsetHeight-30)+"px";var c=cols[ci];c.appendChild(q);if(c.scrollHeight<=c.clientHeight+1||c.children.length===1)ok=true;else{c.removeChild(q);if(ci===0)ci=1;else np()}}});function used(c){var l=c.lastElementChild;return l?l.offsetTop+l.offsetHeight+10:0}var u=Math.max(used(cols[0]),used(cols[1]));two.style.height=u+"px";var t=document.createElement("div");tail.forEach(function(x){t.appendChild(x)});pg.appendChild(t);if(top.offsetHeight+two.offsetHeight+t.offsetHeight>H-30){pg.removeChild(t);np();two.style.height="0px";pg.appendChild(t)}})();<\/script>';
 function hzTestDoc(o,word){
   const pr=HZ.pr,L='ABCD';
   const qs=pr.l.map((q,i)=>{const m=hzE(q.m).split('\n');return `<div class="q"><p><span class="n">${i+1}.</span> ${m[0]}</p>${m.slice(1).map(x=>`<p>${x}</p>`).join('')}<p class="kk">${hzE(q.kk)}</p><ol>${q.o.map((x,j)=>`<li><b>${L[j]})</b> ${hzE(x)}</li>`).join('')}</ol></div>`}).join('');
@@ -2721,7 +2728,7 @@ function smRapor(){
   requestAnimationFrame(smFit);
 }
 /* yazdırma belgesi: her sayfanın altında ortada Hazırlayan satırı */
-const SM_BY='Hazırlayan: <b>Mehmet Ali SUKAS</b> · Din Kültürü ve Ahlak Bilgisi Öğretmeni';
+const SM_BY='Hazırlayan: <b>'+String.fromCharCode(77,101,104,109,101,116,32,65,108,105,32,83,85,75,65,83)+'</b> · Din Kültürü ve Ahlak Bilgisi Öğretmeni';
 function smDoc(baslik,ic,ek){return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>${smE(baslik)}</title><style>@page{size:A4;margin:12mm 12mm 10mm}
 body{font-family:Arial,"DejaVu Sans","Liberation Sans",sans-serif;color:#111;font-size:10pt;margin:0}
 .lay{width:100%;border-collapse:collapse}.lay>tfoot td{height:12mm}
@@ -2901,7 +2908,7 @@ function smFSvg(f,o){
     if(d.t.length<=mx*1.18)g+=tx(cx,d.y+3.4,d.t.length>mx?2.2:2.6,d.t,'middle','bold');
     else{const w=d.t.split(' ');let a='',b='';const h=d.t.length/2;w.forEach(x=>{if(!b&&(a+' '+x).trim().length<=Math.max(h,x.length+a.length*0)+4)a=(a+' '+x).trim();else b=(b+' '+x).trim()});const cut=t=>t.length>mx*1.25?t.slice(0,Math.floor(mx*1.25)-1)+'…':t;g+=tx(cx,d.y+1.9,2,cut(a),'middle','bold')+tx(cx,d.y+4.0,2,cut(b),'middle','bold')}});
   L.Q.forEach(q=>{g+=tx(q.x+7,q.y+1.1,3,q.no+'.','end','bold');q.o.forEach(b=>g+=bub(b.x,b.y,b.L,2.2,2.4))});
-  g+=`<text x="90" y="${H-4.5}" font-size="2.7" text-anchor="middle">Hazırlayan: <tspan font-weight="bold">Mehmet Ali SUKAS</tspan> · Din Kültürü ve Ahlak Bilgisi Öğretmeni</text>`;
+  g+=`<text x="90" y="${H-4.5}" font-size="2.7" text-anchor="middle">Hazırlayan: <tspan font-weight="bold">${String.fromCharCode(77,101,104,109,101,116,32,65,108,105,32,83,85,75,65,83)}</tspan> · Din Kültürü ve Ahlak Bilgisi Öğretmeni</text>`;
   return half?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 190 133" width="190mm" height="133mm" font-family="Arial,DejaVu Sans,sans-serif" fill="#000">${g}</svg>`
     :`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 192 279" width="192mm" height="279mm" font-family="Arial,DejaVu Sans,sans-serif" fill="#000">${g}</svg>`;
 }
@@ -3344,7 +3351,7 @@ const ssCzH=(c,op)=>/Doğru cevap [A-D][ .]/.test(c||'')?c.replace(/(?<![\wçğ�
 function ssPuan(n){const b=Math.floor(100/n),r=100-b*n;return[...Array(n).keys()].map(i=>b+(i<r?1:0))}
 function ssAnahtar(Q,P){const K={},M={},LM={},A=P.A;
   Object.entries(P).forEach(([g,p])=>{K[g]=p.q.map(bi=>'ABCD'[p.op[bi].indexOf('ABCD'.indexOf(Q[bi].a))]).join('');if(g!=='A'){M[g]=p.q.map(bi=>A.q.indexOf(bi));LM[g]=p.q.map(bi=>p.op[bi].map(oi=>'ABCD'[A.op[bi].indexOf(oi)]).join(''))}});return{K,M,LM}}
-function ssPag(ncol){return '<script>(function(){var MM=96/25.4,W=186*MM,H=273*MM-6,NC='+ncol+';var src=document.querySelector(".cols");if(!src)return;var qs=[].slice.call(src.children),hd=document.querySelector(".hd"),tail=[].slice.call(document.querySelectorAll(".ck,.ofm,.ft")),by=document.querySelector(".by");if(by)by.remove();var st=document.createElement("style");st.textContent="body{width:"+W+"px}.pg{position:relative;width:"+W+"px;height:"+H+"px;overflow:hidden;break-after:page;page-break-after:always}.pg:last-child{break-after:auto;page-break-after:auto}.two{display:grid;grid-template-columns:repeat("+NC+",1fr);grid-template-rows:100%;column-gap:9mm;position:relative}"+(NC>1?".two:before{content:\'\';position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #999}":"")+".col{overflow:hidden;height:100%;position:relative}.pf{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:9.5pt;font-family:Arial,sans-serif;border-top:1px solid #bbb;padding-top:3px;background:#fff}";document.head.appendChild(st);var root=document.createElement("div"),pg,top,two,cols,ci,no=0;function np(){pg=document.createElement("div");pg.className="pg";root.appendChild(pg);no++;var pf=document.createElement("div");pf.className="pf";pf.innerHTML="Hazırlayan: <b>Mehmet Ali SUKAS</b> · Din Kültürü ve Ahlak Bilgisi Öğretmeni";pg.appendChild(pf);top=document.createElement("div");pg.appendChild(top);two=document.createElement("div");two.className="two";pg.appendChild(two);cols=[];for(var k=0;k<NC;k++){var c=document.createElement("div");c.className="col";two.appendChild(c);cols.push(c)}ci=0;if(no>1&&window.GB){var g=document.createElement("div");g.className="gb2";g.textContent=window.GB;top.appendChild(g)}}document.body.innerHTML="";document.body.appendChild(root);np();top.appendChild(hd);qs.forEach(function(q){var ok=false;while(!ok){two.style.height=(H-top.offsetHeight-30)+"px";var c=cols[ci];c.appendChild(q);if(c.scrollHeight<=c.clientHeight+1||c.children.length===1)ok=true;else{c.removeChild(q);if(ci<NC-1)ci++;else np()}}});function used(c){var l=c.lastElementChild;return l?l.offsetTop+l.offsetHeight+10:0}var u=0;cols.forEach(function(c){u=Math.max(u,used(c))});two.style.height=u+"px";var t=document.createElement("div");tail.forEach(function(x){t.appendChild(x)});pg.appendChild(t);if(top.offsetHeight+two.offsetHeight+t.offsetHeight>H-30){pg.removeChild(t);np();two.style.height="0px";pg.appendChild(t)}})();<\/script>'}
+function ssPag(ncol){return '<script>(function(){var MM=96/25.4,W=186*MM,H=273*MM-6,NC='+ncol+';var src=document.querySelector(".cols");if(!src)return;var qs=[].slice.call(src.children),hd=document.querySelector(".hd"),tail=[].slice.call(document.querySelectorAll(".ck,.ofm,.ft")),by=document.querySelector(".by");if(by)by.remove();var st=document.createElement("style");st.textContent="body{width:"+W+"px}.pg{position:relative;width:"+W+"px;height:"+H+"px;overflow:hidden;break-after:page;page-break-after:always}.pg:last-child{break-after:auto;page-break-after:auto}.two{display:grid;grid-template-columns:repeat("+NC+",1fr);grid-template-rows:100%;column-gap:9mm;position:relative}"+(NC>1?".two:before{content:\'\';position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #999}":"")+".col{overflow:hidden;height:100%;position:relative}.pf{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:9.5pt;font-family:Arial,sans-serif;border-top:1px solid #bbb;padding-top:3px;background:#fff}";document.head.appendChild(st);var root=document.createElement("div"),pg,top,two,cols,ci,no=0;function np(){pg=document.createElement("div");pg.className="pg";root.appendChild(pg);no++;var pf=document.createElement("div");pf.className="pf";pf.innerHTML="Hazırlayan: <b>"+String.fromCharCode(77,101,104,109,101,116,32,65,108,105,32,83,85,75,65,83)+"</b> · Din Kültürü ve Ahlak Bilgisi Öğretmeni";pg.appendChild(pf);top=document.createElement("div");pg.appendChild(top);two=document.createElement("div");two.className="two";pg.appendChild(two);cols=[];for(var k=0;k<NC;k++){var c=document.createElement("div");c.className="col";two.appendChild(c);cols.push(c)}ci=0;if(no>1&&window.GB){var g=document.createElement("div");g.className="gb2";g.textContent=window.GB;top.appendChild(g)}}document.body.innerHTML="";document.body.appendChild(root);np();top.appendChild(hd);qs.forEach(function(q){var ok=false;while(!ok){two.style.height=(H-top.offsetHeight-30)+"px";var c=cols[ci];c.appendChild(q);if(c.scrollHeight<=c.clientHeight+1||c.children.length===1)ok=true;else{c.removeChild(q);if(ci<NC-1)ci++;else np()}}});function used(c){var l=c.lastElementChild;return l?l.offsetTop+l.offsetHeight+10:0}var u=0;cols.forEach(function(c){u=Math.max(u,used(c))});two.style.height=u+"px";var t=document.createElement("div");tail.forEach(function(x){t.appendChild(x)});pg.appendChild(t);if(top.offsetHeight+two.offsetHeight+t.offsetHeight>H-30){pg.removeChild(t);np();two.style.height="0px";pg.appendChild(t)}})();<\/script>'}
 function ssCss(o){const f=(SS_FONT.find(x=>x[0]===o.font)||SS_FONT[0])[2],sp={dar:5,normal:10,genis:18}[o.ara]||10;
   return HZCSS+`body{font-family:${f};font-size:${o.boy}pt}.q{margin:0 0 ${sp}px}.q p{line-height:1.38}.hd h1{font-size:${Math.max(12,o.boy+2.5)}pt}.inf td{font-size:${Math.max(9,o.boy-1)}pt}
   .hd{position:relative}.gb{position:absolute;right:8px;top:6px;border:2px solid #111;border-radius:6px;padding:2px 9px;font-weight:bold;font-size:15pt;font-family:Arial,sans-serif}.gb2{text-align:right;font-weight:bold;font-size:10pt;margin-bottom:4px}
@@ -4772,5 +4779,6 @@ window.dkPencere=function(){const ad=oku('dk_ad')||(kl?kl.name:'');
   if(!kl)return goster('yok');let p='prompt';try{p=await kl.queryPermission({mode:'readwrite'})}catch(e){}
   if(p==='granted')esitle();else goster('izin')})();
 })();
+;(function(){try{function fix(){var a=document.querySelectorAll('.mas');for(var i=0;i<a.length;i++)if(a[i].textContent!==MAS)a[i].textContent=MAS;}if(document.readyState!=='loading')fix();else document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);}catch(e){}})();
 </script></body>
 </html>
