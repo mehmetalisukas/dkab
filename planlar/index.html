@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yıllık ve Günlük Planlar · Mehmet Ali Sukas</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d2433;--mut:#667085;--bg:#f4f2ee;--line:#e4dfd5;--gold:#A88536}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,#2B3346,#3B4560);color:#fff;text-align:center;padding:34px 16px 30px;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:clamp(1.5rem,3.2vw,2.2rem)}
+header p{margin:8px 0 0;color:#CCD5EA;font-size:1rem}
+main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:28px 16px 40px}
+.bc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:0 auto 24px;font-weight:800;font-size:1.2rem}
+.bc a{color:#2B3346;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 20px}
+.bc a.gb{background:#2B3346;color:#fff;border-color:#2B3346;margin-right:8px}.bc span{color:#b9b1a2}.bc b{padding:9px 6px}
+.info{max-width:860px;margin:0 auto 20px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:14px 18px;text-align:center;font-size:.96rem;color:#4a4231;line-height:1.55}
+.zip{display:block;max-width:460px;margin:0 auto 22px;text-align:center;background:#2B3346;color:#fff;font-weight:900;border-radius:999px;padding:12px 18px;text-decoration:none}
+.jn{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 26px}
+.jn a{text-decoration:none;font-weight:800;color:var(--c);background:#fff;border:2px solid var(--c);border-radius:999px;padding:7px 16px;font-size:.92rem}
+.gp{background:#fff;border:1px solid var(--line);border-top:7px solid var(--c);border-radius:18px;padding:20px;margin:0 0 26px;box-shadow:0 3px 10px rgba(20,30,50,.06)}
+.gh{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center;margin-bottom:16px}
+.gh>div:nth-child(2){flex:1 1 420px}
+.gi{width:70px;height:70px;border-radius:50%;background:var(--l);display:grid;place-items:center;font-size:2.1rem}
+.gn{font-weight:900;color:var(--c);letter-spacing:.1em}
+.gh h3{margin:2px 0 6px;font-size:1.55rem;color:var(--c)}
+.gh p{margin:0;color:var(--mut);line-height:1.45}
+.all{background:var(--c);color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:10px 20px}
+.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.fm{border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;text-align:center;background:#fdfcfa}
+.fm img{width:100%;aspect-ratio:210/297;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px}
+.ft{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
+.ft .no{background:var(--l);color:var(--c);font-weight:900;border-radius:999px;padding:2px 10px;font-size:.8rem}
+.ft h4{margin:0;font-size:.98rem;line-height:1.3}
+.bt{display:flex;gap:6px;justify-content:center}
+.bt a{flex:1;text-decoration:none;font-weight:800;font-size:.85rem;color:#fff;border-radius:10px;padding:8px 4px}
+.bt a.pdf{background:#A2352F}.bt a.docx{background:#335992}.bt a.xlsx{background:#2D7C50}
+.bt a:hover{filter:brightness(1.12)}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24px;border-top:1px solid var(--line);background:#fbfaf7}footer b{color:var(--ink)}
+</style><link rel="stylesheet" href="/dkab/ortak/tasarim.css">
+<style id="uyum">/* ortak tasarıma uyum */
+.bt a.pdf{--c3:#A2352F}.bt a.docx{--c3:#335992}.bt a.xlsx{--c3:#2D7C50}
+@media(max-width:600px){.fl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fm{padding:8px}.ft h4{font-size:.86rem}.bt{gap:4px}.bt a{font-size:.74rem;min-height:40px;padding:6px 2px}.jn{display:grid;grid-template-columns:1fr 1fr;gap:10px}.jn a{font-size:.8rem;padding:8px 8px;text-align:center;line-height:1.25}.gp{padding:16px 12px}.gh h3{font-size:1.3rem}}
+/* klasörler */
+.kb{text-align:center;margin:6px 0 14px;font-size:1.25rem}
+.kts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1100px;margin:0 auto 10px}
+@media(min-width:760px){.kts{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.kt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:132px;padding:16px 10px;border-radius:18px;background:#fff;color:var(--c);text-decoration:none;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 35%,#fff),0 5px 0 color-mix(in srgb,var(--c) 55%,#000),0 8px 16px rgba(0,0,0,.08);transition:transform .1s,box-shadow .1s;animation:kartGel .45s cubic-bezier(.2,.8,.3,1.15) backwards}
+.kt:nth-child(2){animation-delay:.05s}.kt:nth-child(3){animation-delay:.1s}.kt:nth-child(4){animation-delay:.15s}.kt:nth-child(5){animation-delay:.2s}.kt:nth-child(6){animation-delay:.25s}
+.kt .ki{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:var(--l);font-size:1.7rem}
+.kt b{font-size:1rem;line-height:1.25}
+.kt small{font-weight:800;font-size:.8rem;color:#fff;background:var(--c);border-radius:999px;padding:3px 10px}
+.kt.on{background:var(--c);color:#fff;box-shadow:0 2px 0 color-mix(in srgb,var(--c) 55%,#000);transform:translateY(3px)}
+.kt.on small{background:#fff;color:var(--c)}
+.kt:active{transform:translateY(5px);box-shadow:none}
+@media(hover:hover){.kt:not(.on):hover{transform:translateY(-3px)}}
+.kh{text-align:center;color:#777;margin:14px 0 6px;animation:nabiz 2s ease-in-out infinite}
+@keyframes nabiz{0%,100%{opacity:.55}50%{opacity:1}}
+body.kat section.gp{display:none;margin-top:22px;scroll-margin-top:calc(var(--ub-h) + 12px)}
+body.kat section.gp.on{display:block;animation:kartGel .4s ease backwards}
+.kg{display:none}
+body.kat .kg{display:inline-flex;align-items:center;justify-content:center;margin:0 0 12px;padding:9px 16px;border-radius:999px;background:#fff;color:#2B3346;text-decoration:none;font-weight:800;font-size:.92rem;box-shadow:inset 0 0 0 1.5px #d9d2c4,0 4px 0 #cfc8ba}
+body.kat .kg:active{transform:translateY(4px);box-shadow:inset 0 0 0 1.5px #d9d2c4}
+@media(max-width:480px){.kt{min-height:120px;padding:14px 8px}.kt b{font-size:.9rem}}
+/* çizelge kartları: düğmeler kartın içinde, eşit ve simetrik */
+.fl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.fl{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(min-width:1000px){.fl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1250px){.fl{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.fm{min-width:0;overflow:hidden;padding:10px 10px 12px}
+.ft h4{font-size:.92rem}
+.fm .bt{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;padding-bottom:5px}
+.fm .bt a{min-width:0;min-height:42px;display:flex;align-items:center;justify-content:center;padding:6px 2px;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm .bt a .sy,.fm .bt a small{display:none!important}
+@media(max-width:600px){.gh{gap:10px}.gh>div:nth-child(2){flex-basis:100%}.fm{padding:8px 8px 10px}.fm .bt{gap:4px}.fm .bt a{font-size:.74rem;min-height:40px}}
+body.kat .kg{display:flex;width:max-content;margin:0 auto 14px}
+/* planlar */
+.kts{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:760px}
+.dr{text-align:center;color:var(--c);font-size:1.15rem;margin:22px 0 12px}.dr:first-of-type{margin-top:6px}
+.fl{display:flex!important;flex-wrap:wrap;justify-content:center;gap:14px}.fm{flex:0 0 200px;max-width:calc(50% - 7px)}
+.fm img.yt{aspect-ratio:297/210}
+@media(max-width:600px){.fl{gap:10px}.fm{flex:0 0 calc(50% - 5px);max-width:calc(50% - 5px)}}
+</style>
+</head><body>
+<header><h1>Yıllık ve Günlük Planlar</h1>
+<p>2026-2027, okul adı içermeyen, düzenlenebilir ders planları</p></header>
+<main>
+<nav class="bc"><a class="gb" href="../" onclick="if(history.length>1&&document.referrer){history.back();return false}">← Geri</a><a href="../">⌂ Ana sayfa</a><span>›</span><b>Yıllık ve Günlük Planlar</b></nav>
+<div class="info"><b>PDF</b> çıktı almak için, <b>Word</b> düzenlemek içindir. 5, 6 ve 7. sınıf planları Türkiye Yüzyılı Maarif Modeli'ne, henüz bu modele geçmeyen sınıflar önceki programa göredir. Planları kendi zümre kararlarınıza göre düzenleyebilirsiniz.</div>
+<h2 class="kb" id="kb">Klasör seçin</h2><div class="kts"><a class="kt" href="#yillik" data-g="yillik" style="--c:#744012;--l:#F8EEDF"><span class="ki">🗓️</span><b>Yıllık Planlar</b><small>5 belge</small></a><a class="kt" href="#gunluk" data-g="gunluk" style="--c:#1F5F5B;--l:#DDF1EE"><span class="ki">📖</span><b>Günlük Planlar</b><small>6 belge</small></a></div><p class="kh" id="kh">Bir klasöre dokunun, planlar açılsın.</p>
+<section class="gp" id="yillik" style="--c:#744012;--l:#F8EEDF"><a class="kg" href="#kb">← Tüm klasörler</a><div class="gh"><div class="gi">🗓️</div><div><h3>Yıllık Planlar</h3><p>Ünitelendirilmiş yıllık planlar; okul adı, öğretmen adları ve onay tarihi boştur.</p></div><a class="all" data-sayac="yok" href="01-Yillik-Planlar/00-Tumu.zip" download>Tümünü indir (zip)</a></div><h4 class="dr">Din Kültürü ve Ahlak Bilgisi</h4><div class="fl"><div class="fm"><a data-sayac="yok" href="01-Yillik-Planlar/4-Sinif-DKAB-Yillik-Plani-2026-2027.pdf" target="_blank"><img class="yt" loading="lazy" src="onizleme/Y-01.jpg" alt=""></a><div class="ft"><h4>4. Sınıf DKAB Yıllık Planı (2026-2027)</h4></div><div class="bt"><a class="pdf" data-sayac="yok" href="01-Yillik-Planlar/4-Sinif-DKAB-Yillik-Plani-2026-2027.pdf" download>PDF</a><a class="docx" data-sayac="yok" href="01-Yillik-Planlar/4-Sinif-DKAB-Yillik-Plani-2026-2027.docx" download>Word</a></div></div><div class="fm"><a data-sayac="yok" href="01-Yillik-Planlar/5-Sinif-DKAB-Yillik-Plani-2026-2027.pdf" target="_blank"><img class="yt" loading="lazy" src="onizleme/Y-02.jpg" alt=""></a><div class="ft"><h4>5. Sınıf DKAB Yıllık Planı (2026-2027)</h4></div><div class="bt"><a class="pdf" data-sayac="yok" href="01-Yillik-Planlar/5-Sinif-DKAB-Yillik-Plani-2026-2027.pdf" download>PDF</a><a class="docx" data-sayac="yok" href="01-Yillik-Planlar/5-Sinif-DKAB-Yillik-Plani-2026-2027.docx" download>Word</a></div></div><div class="fm"><a data-sayac="yok" href="01-Yillik-Planlar/6-Sinif-DKAB-Yillik-Plani-2026-2027.pdf" target="_blank"><img class="yt" loading="lazy" src="onizleme/Y-03.jpg" alt=""></a><div class="ft"><h4>6. Sınıf DKAB Yıllık Planı (2026-2027)</h4></div><div class="bt"><a class="pdf" data-sayac="yok" href="01-Yillik-Planlar/6-Sinif-DKAB-Yillik-Plani-2026-2027.pdf" download>PDF</a><a class="docx" data-sayac="yok" href="01-Yillik-Planlar/6-Sinif-DKAB-Yillik-Plani-2026-2027.docx" download>Word</a></div></div><div class="fm"><a data-sayac="yok" href="01-Yillik-Planlar/7-Sinif-DKAB-Yillik-Plani-2026-2027.pdf" target="_blank"><img class="yt" loading="lazy" src="onizleme/Y-04.jpg" alt=""></a><div class="ft"><h4>7. Sınıf DKAB Yıllık Planı (2026-2027)</h4></div><div class="bt"><a class="pdf" data-sayac="yok" href="01-Yillik-Planlar/7-Sinif-DKAB-Yillik-Plani-2026-2027.pdf" download>PDF</a><a class="docx" data-sayac="yok" href="01-Yillik-Planlar/7-Sinif-DKAB-Yillik-Plani-2026-2027.docx" download>Word</a></div></div><div class="fm"><a data-sayac="yok" href="01-Yillik-Planlar/8-Sinif-DKAB-Yillik-Plani-2026-2027.pdf" target="_blank"><img class="yt" loading="lazy" src="onizleme/Y-05.jpg" alt=""></a><div class="ft"><h4>8. Sınıf DKAB Yıllık Planı (2026-2027)</h4></div><div class="bt"><a class="pdf" data-sayac="yok" href="01-Yillik-Planlar/8-Sinif-DKAB-Yillik-Plani-2026-2027.pdf" download>PDF</a><a class="docx" data-sayac="yok" href="01-Yillik-Planlar/8-Sinif-DKAB-Yillik-Plani-2026-2027.docx" download>Word</a></div></div></div></section>
+<section class="gp" id="gunluk" style="--c:#1F5F5B;--l:#DDF1EE"><a class="kg" href="#kb">← Tüm klasörler</a><div class="gh"><div class="gi">📖</div><div><h3>Günlük Planlar</h3><p>Hafta hafta günlük ders planları; her hafta tek sayfa. Okul ve öğretmen adını Word'de bir kez yazınca bütün sayfalara geçer.</p></div><a class="all" data-sayac="yok" href="02-Gunluk-Planlar/00-Tumu.zip" download>Tümünü indir (zip)</a></div><h4 class="dr">Din Kültürü ve Ahlak Bilgisi</h4><div class="fl"><div class="fm"><a data-sayac="yok" href="02-Gunluk-Planlar/4-Sinif-DKAB-Gunluk-Planlari-2026-2027.pdf" target="_blank"><img class="" loading="lazy" src="onizleme/G-01.jpg" alt=""></a><div class="ft"><h4>4. Sınıf DKAB Günlük Planları (2026-2027)</h4></div><div class="bt"><a class="pdf" data-sayac="yok" href="02-Gunluk-Planlar/4-Sinif-DKAB-Gunluk-Planlari-2026-2027.pdf" download>PDF</a><a class="docx" data-sayac="yok" href="02-Gunluk-Planlar/4-Sinif-DKAB-Gunluk-Planlari-2026-2027.docx" download>Word</a></div></div><div class="fm"><a data-sayac="yok" href="02-Gunluk-Planlar/5-Sinif-DKAB-Gunluk-Planlari-2026-2027.pdf" target="_blank"><img class="" loading="lazy" src="onizleme/G-02.jpg" alt=""></a><div class="ft"><h4>5. Sınıf DKAB Günlük Planları (2026-2027)</h4></div><div class="bt"><a class="pdf" data-sayac="yok" href="02-Gunluk-Planlar/5-Sinif-DKAB-Gunluk-Planlari-2026-2027.pdf" download>PDF</a><a class="docx" data-sayac="yok" href="02-Gunluk-Planlar/5-Sinif-DKAB-Gunluk-Planlari-2026-2027.docx" download>Word</a></div></div><div class="fm"><a data-sayac="yok" href="02-Gunluk-Planlar/6-Sinif-DKAB-Gunluk-Planlari-2026-2027.pdf" target="_blank"><img class="" loading="lazy" src="onizleme/G-03.jpg" alt=""></a><div class="ft"><h4>6. Sınıf DKAB Günlük Planları (2026-2027)</h4></div><div class="bt"><a class="pdf" data-sayac="yok" href="02-Gunluk-Planlar/6-Sinif-DKAB-Gunluk-Planlari-2026-2027.pdf" download>PDF</a><a class="docx" data-sayac="yok" href="02-Gunluk-Planlar/6-Sinif-DKAB-Gunluk-Planlari-2026-2027.docx" download>Word</a></div></div><div class="fm"><a data-sayac="yok" href="02-Gunluk-Planlar/7-Sinif-DKAB-Gunluk-Planlari-2026-2027.pdf" target="_blank"><img class="" loading="lazy" src="onizleme/G-04.jpg" alt=""></a><div class="ft"><h4>7. Sınıf DKAB Günlük Planları (2026-2027)</h4></div><div class="bt"><a class="pdf" data-sayac="yok" href="02-Gunluk-Planlar/7-Sinif-DKAB-Gunluk-Planlari-2026-2027.pdf" download>PDF</a><a class="docx" data-sayac="yok" href="02-Gunluk-Planlar/7-Sinif-DKAB-Gunluk-Planlari-2026-2027.docx" download>Word</a></div></div><div class="fm"><a data-sayac="yok" href="02-Gunluk-Planlar/8-Sinif-DKAB-Gunluk-Planlari-2026-2027.pdf" target="_blank"><img class="" loading="lazy" src="onizleme/G-05.jpg" alt=""></a><div class="ft"><h4>8. Sınıf DKAB Günlük Planları (2026-2027)</h4></div><div class="bt"><a class="pdf" data-sayac="yok" href="02-Gunluk-Planlar/8-Sinif-DKAB-Gunluk-Planlari-2026-2027.pdf" download>PDF</a><a class="docx" data-sayac="yok" href="02-Gunluk-Planlar/8-Sinif-DKAB-Gunluk-Planlari-2026-2027.docx" download>Word</a></div></div></div><h4 class="dr">Boş şablon</h4><div class="fl"><div class="fm"><a data-sayac="yok" href="02-Gunluk-Planlar/Bos-Gunluk-Plan-Sablonu.pdf" target="_blank"><img class="" loading="lazy" src="onizleme/G-06.jpg" alt=""></a><div class="ft"><h4>Boş Günlük Plan Şablonu</h4></div><div class="bt"><a class="pdf" data-sayac="yok" href="02-Gunluk-Planlar/Bos-Gunluk-Plan-Sablonu.pdf" download>PDF</a><a class="docx" data-sayac="yok" href="02-Gunluk-Planlar/Bos-Gunluk-Plan-Sablonu.docx" download>Word</a></div></div></div></section>
+</main>
+<footer>Hazırlayan <b>Mehmet Ali Sukas</b> · DKAB Öğretmeni · 2026</footer>
+<script>
+(function(){var K=[].slice.call(document.querySelectorAll('.kt')),S=[].slice.call(document.querySelectorAll('section.gp'));
+document.body.classList.add('kat');
+function goster(){var h=location.hash.slice(1),var_on=false;
+ S.forEach(function(x){var o=x.id===h;x.classList.toggle('on',o);if(o)var_on=true;});
+ K.forEach(function(k){k.classList.toggle('on',k.getAttribute('data-g')===h);});
+ document.getElementById('kh').hidden=var_on;
+ if(var_on){var t=document.getElementById(h);setTimeout(function(){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});},30);}}
+K.forEach(function(k){k.addEventListener('click',function(e){if(location.hash==='#'+k.getAttribute('data-g')){e.preventDefault();history.pushState(null,'',location.pathname);goster();}});});
+window.addEventListener('hashchange',goster);goster();})();
+</script>
+<script src="/dkab-etkinlik-setleri/sayac.js"></script>
+<script src="/dkab/ortak/menu.js" defer></script>
+</body></html>

@@ -8,6 +8,7 @@
   {y:'UNITE-OZETLERI/',ad:'Özetler ve Testler',ic:'ozet-test',c:'#323F85'},
   {y:'dkab/yazililar/',ad:'Sınavlar',ic:'sinav',c:'#374DA4'},
   {y:'dkab-etkinlik-setleri/',ad:'Panolar ve Etkinlikler',ic:'pano',c:'#9A4038'},
+  {y:'dkab/planlar/',ad:'Yıllık ve Günlük Planlar',ic:'plan',c:'#744012'},
   {y:'dkab/cizelge/',ad:'Çizelgeler ve Evraklar',ic:'cizelge',c:'#274F84'},
   {y:'oyun-atolyesi/',ad:'Oyun Atölyesi',ic:'oyun',c:'#624497'}
  ];
