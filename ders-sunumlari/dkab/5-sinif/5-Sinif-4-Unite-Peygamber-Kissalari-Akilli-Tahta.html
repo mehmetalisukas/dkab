@@ -117,6 +117,10 @@ body.basladi #c{opacity:.9}#c #sk{background:#A34A00;min-width:112px}.sesli #c #
 #c .kl.sec{outline:4px solid #F4B41A;outline-offset:2px}#c #kk{background:#A34A00}#c #f{background:#0B6583}
 body:not(.basladi):has(#o) #c{opacity:1}body:not(.basladi):has(#o) #c #f{height:60px;font-size:24px;padding:0 24px}
 @media(max-width:1500px){#c button{padding:0 9px}}@media(max-width:1250px){#c{gap:4px}#c button{padding:0 6px;font-size:15px;min-width:36px}#c .kr{width:36px;height:36px;margin-top:4px}}
+#s #d{padding:0 22px!important;font-size:28px!important}#c #kp{background:#8E1B1B}body:not(.basladi) #c button#kp:not(#f){display:block!important}
+body:not(.basladi):has(#o) #c #kp{height:60px;font-size:24px;padding:0 24px}
+#kpn{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(12,22,41,.93);color:#fff;text-align:center;font:400 28px/1.4 Kalam,sans-serif;font-size:max(20px,2.2vw)}
+#kpn b{font:900 60px/1.2 Nunito,sans-serif;font-size:max(34px,4.6vw)}#kpn p{margin:.6em 1em 1.4em}#kpn button{border:0;border-radius:22px;margin:0 14px;padding:20px 38px;min-height:64px;background:#0B6583;color:#fff;font:700 30px/1.2 Nunito,sans-serif;font-size:max(22px,2.2vw);cursor:pointer}#kpn #kpe{background:#8E1B1B}#kpn button:focus-visible{outline:5px solid #F4B41A}
 </style><canvas id="kt"></canvas><script>(()=>{
 // Kalem, silgi ve tam ekran: çizimler slayt slayt tutulur (dosya kapanınca silinir). Kalem açılınca ses durur, "Devam et" ile sürer.
 const D=document,g=x=>D.getElementById(x),C=g('c'),T=g('kt'),S=g('s'),B=D.body,X=T.getContext('2d'),A=D.createElement('canvas'),Y=A.getContext('2d');
@@ -130,6 +134,15 @@ dg('Geri al',()=>{yol().pop();ciz()},'kg');dg('Temizle',()=>{const y=yol();if(y.
 function goster(){R.forEach((b,i)=>b.classList.toggle('sec',!silgi&&renk===RENK[i]));sb.classList.toggle('sec',!!silgi);kb.textContent=kalin?'Kalın':'İnce';
 const r=Math.max(6,Math.min(60,35*z));T.style.cursor=silgi?`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${2*r+4}' height='${2*r+4}'><circle cx='${r+2}' cy='${r+2}' r='${r}' fill='#fff8' stroke='#14233F' stroke-width='2'/></svg>`)}") ${r+2|0} ${r+2|0},crosshair`:''}
 function mod(v){B.classList.toggle('kalem',!!v);if(v){try{if(sesli)g('du')&&!duruyor()&&g('du').click()}catch(e){}silgi=0;const n=g('n');if(n)n.style.display='none'}P.clear();ciz();goster()}
+// Sunumu kapat: önce sorar; tarayıcı yerel dosyada sekmeyi kapatmaya izin vermezse kapanış ekranı gösterir, ses susar, tam ekrandan çıkar
+const K=D.createElement('div');K.id='kpn';K.setAttribute('role','dialog');K.setAttribute('aria-modal','true');K.innerHTML='<b></b><p></p><div><button id="kpe">Evet, kapat</button><button id="kph">Sunuma dön</button></div>';B.appendChild(K);
+let calan=0;const sus=()=>{try{if(sesli&&!duruyor()){g('du').click();return 1}}catch(e){}return 0},yaz=(b,p,e)=>{K.children[0].textContent=b;K.children[1].textContent=p;g('kpe').style.display=e?'':'none'};
+const kp=D.createElement('button');kp.id='kp';kp.textContent='Kapat';kp.title='Sunumu kapat';C.appendChild(kp);
+kp.onclick=()=>{calan=sus();const v=[...L.values()].some(y=>y.length);yaz('Sunum kapatılsın mı?',v?'Kalemle yazdıklarınız silinir.':'',1);K.style.display='flex';g('kph').focus()};
+const don=()=>{K.style.display='none';if(calan){calan=0;g('du').click()}};g('kph').onclick=don;
+g('kpe').onclick=()=>{try{const q=te()&&(D.exitFullscreen||D.webkitExitFullscreen).call(D);q&&q.catch&&q.catch(()=>{})}catch(e){}window.close();setTimeout(()=>{yaz('Sunum kapandı','Bu sekmeyi artık kapatabilirsiniz.',0);g('kph').focus()},250)};
+addEventListener('keydown',e=>{if(K.style.display!=='flex')return;if(e.key==='Escape')don();else if(e.key==='Tab'||e.key==='Enter'||e.key===' '){e.stopImmediatePropagation();return}e.preventDefault();e.stopImmediatePropagation()},true);
+for(const t of['touchstart','touchend'])addEventListener(t,e=>{if(K.contains(e.target))e.stopImmediatePropagation()},true);
 function duruyor(){return g('du').textContent!=='Duraklat'}
 ac.onclick=()=>mod(1);
 function hazir(x,s){x.lineCap=x.lineJoin='round';x.globalAlpha=s.f?.45:1;x.globalCompositeOperation=s.sil?'destination-out':'source-over';x.strokeStyle=x.fillStyle=s.r;x.lineWidth=s.w}
