@@ -6,7 +6,7 @@
  var K={ad:'Miraç Kandili',gun:'2027-01-04',tarih:'4 Ocak 2027 Pazartesi',bitis:'2027-01-05T07:00:00+03:00',
   yazi:'Hüzün Yılı’ndan göğe yükselişe, Miraç’ı 6 dakikalık sesli anlatımla birlikte hatırlayalım.',
   video:'/dkab-etkinlik-setleri/kandil/Mirac-Goge-Yukselis-Sesli-Video.mp4',
-  dosya:'Miraç - Göğe Yükseliş (video).mp4',boyut:'55 MB',
+  dosya:'Miraç - Göğe Yükseliş (video).mp4',boyut:'63 MB',
   sayfa:'https://mehmetalisukas.github.io/dkab-etkinlik-setleri/kandil/#mirac',
   kapak:'/dkab-etkinlik-setleri/kandil/onizleme/mirac-video.jpg'};
  var an=Date.now();
