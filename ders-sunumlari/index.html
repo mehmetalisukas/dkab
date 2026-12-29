@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ders Sunumları · Mehmet Ali Sukas</title>
-<meta name="description" content="Din dersleri için ünite ünite ders sunumları: akıllı tahtada tahta dosyası ve PowerPoint dosyası.">
+<meta name="description" content="Din dersleri için ünite ünite ders sunumları: akıllı tahtada açılan, internetsiz de çalışan sunumlar.">
 <link rel="icon" href="/dkab/ortak/simge/sunum.webp">
 <style>
 *{box-sizing:border-box}
@@ -35,12 +35,12 @@ main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:26px 16px 40px}
 .k .a{margin:6px 0 16px;color:var(--mut)}
 .d{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:5px}
 .d a,.d button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;padding:8px 6px;border:0;border-radius:14px;font:inherit;font-weight:800;line-height:1.25;color:#fff;text-decoration:none;background:var(--k);box-shadow:0 5px 0 color-mix(in srgb,var(--k) 55%,#000);cursor:pointer;touch-action:manipulation}
-.d small{font-weight:600;font-size:.8rem}.d :active{transform:translateY(4px);box-shadow:none}
+.d>:first-child{grid-column:1/-1}.d small{font-weight:600;font-size:.8rem}.d :active{transform:translateY(4px);box-shadow:none}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24px;border-top:1px solid var(--line);background:#fbfaf7}footer b{color:var(--ink)}
 </style><link rel="stylesheet" href="/dkab/ortak/tasarim.css">
 </head><body>
-<header><img alt="" width="92" height="92" src="/dkab/ortak/simge/sunum.webp"><h1>Ders Sunumları</h1><p>Ünite ünite, akıllı tahta ve PowerPoint için</p></header>
+<header><img alt="" width="92" height="92" src="/dkab/ortak/simge/sunum.webp"><h1>Ders Sunumları</h1><p>Ünite ünite, akıllı tahta için</p></header>
 <main>
 <p class="yon" id="yon" aria-live="polite"></p>
 <div class="agac" id="agac"><svg aria-hidden="true" id="dal"></svg>
@@ -48,34 +48,34 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24p
 <nav class="sec sec2" id="ders" aria-label="Ders"></nav>
 <nav class="sec sec3" id="snf" aria-label="Sınıf"></nav></div>
 <div id="liste"></div>
-<div class="bilgi" id="bilgi"><b>Tahtada aç</b> sunumu tarayıcıda açar. <b>Tahta dosyası</b> indirilince internetsiz de çalışır. <b>PowerPoint</b> dosyasını kendi dersinize göre düzenleyebilirsiniz.</div>
+<div class="bilgi" id="bilgi"><b>Tahtada aç</b> sunumu tarayıcıda açar. <b>İndir</b> ile aldığınız dosya internetsiz de çalışır.</div>
 </main>
 <footer>Hazırlayan <b>Mehmet Ali Sukas</b> · DKAB Öğretmeni</footer>
 <script>
 // YENİ SUNUM EKLEME: dosyaları <ders>/<n>-sinif/ klasörüne, kapağı kapak/ klasörüne (960x540 webp) koyun, aşağıya bir satır yazın.
-// Dosya adları: <ad>.pptx, <ad>-Akilli-Tahta.html, kapak/<ad>.webp. Düzen: kademe (Ortaokul, Lise), ders, sınıf. İçinde sunum olmayan sınıf "Hazırlanıyor" görünür, sunum eklenince kendiliğinden açılır.
+// Dosya adları: <ad>-Akilli-Tahta.html, kapak/<ad>.webp. Düzen: kademe (Ortaokul, Lise), ders, sınıf. İçinde sunum olmayan sınıf "Hazırlanıyor" görünür, sunum eklenince kendiliğinden açılır.
 // Sayfa dal dal açılır: kademeye dokununca dersler, derse dokununca sınıflar, sınıfa dokununca üniteler gelir; açık dala yeniden dokununca kapanır.
 // Seçmeli derslerde sınıf yerine kitap ya da düzey yazılır. Bağlantılar: #ortaokul, #lise, #dkab, #dkab-5, #dkab-5-3
-// unite satırı: [ünite no, ünite adı, slayt sayısı, dosya adı, kısa açıklama, pptx MB, html MB]. Ses, tahta dosyasının içindedir; ayrı sesli dosya konmaz, sayfada "sesli" yazılmaz
+// unite satırı: [ünite no, ünite adı, slayt sayısı, dosya adı, kısa açıklama, dosya MB]. Ses, tahta dosyasının içindedir; ayrı sesli dosya konmaz, sayfada "sesli" yazılmaz
 const KADEME=[{k:'ortaokul',ad:'Ortaokul',c:'#2F6B4C'},{k:'lise',ad:'Lise',c:'#323F85'}];
 const bos=(...x)=>x.map(ad=>({n:parseInt(ad)+'-sinif',ad,unite:[]}));
 const DERSLER=[
  {k:'dkab',kd:'ortaokul',ad:'Din Kültürü',b:'Din Kültürü ve Ahlak Bilgisi',c:'#2F6B4C',siniflar:[...bos('4. Sınıf'),
   {n:'5-sinif',ad:'5. Sınıf',unite:[
-   [1,'Allah İnancı',51,'5-Sinif-1-Unite-Allah-Inanci','Evrendeki düzen, tevhit, güzel isimler ve İhlâs suresi',11,23],
-   [2,'Namaz',46,'5-Sinif-2-Unite-Namaz','Namazın anlamı, kılınışı, kazandırdıkları ve Tahiyyat duası',18,21],
-   [3,'Kur’an-ı Kerim',50,'5-Sinif-3-Unite-Kuran-i-Kerim','Kur’an’ın iç düzeni, temel özellikleri, ana konuları ve Kevser suresi',8,22],
-   [4,'Peygamber Kıssaları',51,'5-Sinif-4-Unite-Peygamber-Kissalari','Allah’ın elçileri, kıssalardan öğütler ve Kureyş suresi',7,24],
-   [5,'Mimarimizde Dinî Motifler',54,'5-Sinif-5-Unite-Mimarimizde-Dini-Motifler','Dinin mimariye etkisi, caminin bölümleri ve cami örnekleri',9,24]]},...bos('6. Sınıf','7. Sınıf','8. Sınıf')]},
+   [1,'Allah İnancı',51,'5-Sinif-1-Unite-Allah-Inanci','Evrendeki düzen, tevhit, güzel isimler ve İhlâs suresi',23],
+   [2,'Namaz',46,'5-Sinif-2-Unite-Namaz','Namazın anlamı, kılınışı, kazandırdıkları ve Tahiyyat duası',21],
+   [3,'Kur’an-ı Kerim',50,'5-Sinif-3-Unite-Kuran-i-Kerim','Kur’an’ın iç düzeni, temel özellikleri, ana konuları ve Kevser suresi',22],
+   [4,'Peygamber Kıssaları',51,'5-Sinif-4-Unite-Peygamber-Kissalari','Allah’ın elçileri, kıssalardan öğütler ve Kureyş suresi',24],
+   [5,'Mimarimizde Dinî Motifler',54,'5-Sinif-5-Unite-Mimarimizde-Dini-Motifler','Dinin mimariye etkisi, caminin bölümleri ve cami örnekleri',24]]},...bos('6. Sınıf','7. Sınıf','8. Sınıf')]},
  {k:'siyer',kd:'ortaokul',ad:'Peygamberimizin Hayatı',c:'#8A5A1E',siniflar:bos('5. Sınıf','6. Sınıf','7. Sınıf','8. Sınıf')},
  {k:'tdb',kd:'ortaokul',ad:'Temel Dinî Bilgiler',c:'#1F6F7A',siniflar:[{n:'1-kitap',ad:'1. Kitap',unite:[]},{n:'2-kitap',ad:'2. Kitap',unite:[]}]},
  {k:'ahlak',kd:'ortaokul',ad:'Ahlak ve Vatandaşlık',c:'#8A2F5B',siniflar:[{n:'1-duzey',ad:'1. Düzey',unite:[]},{n:'2-duzey',ad:'2. Düzey',unite:[]}]},
  {k:'lise-dkab',kd:'lise',ad:'Din Kültürü',b:'Din Kültürü ve Ahlak Bilgisi',c:'#323F85',siniflar:bos('9. Sınıf','10. Sınıf','11. Sınıf','12. Sınıf')}
 ];
 const $=i=>document.getElementById(i),dolu=x=>x.unite?x.unite.length>0:(x.siniflar||DERSLER.filter(d=>d.kd===x.k)).some(dolu);
-function kart(d,s,u){const [no,ad,sl,f,ac,pm,hm]=u,y=d.k+'/'+s.n+'/'+f,id=d.k+'-'+parseInt(s.n)+'-'+no,tam=s.ad+' '+no+'. Ünite - '+ad,h=y+'-Akilli-Tahta.html';
+function kart(d,s,u){const [no,ad,sl,f,ac,hm]=u,y=d.k+'/'+s.n+'/'+f,id=d.k+'-'+parseInt(s.n)+'-'+no,tam=s.ad+' '+no+'. Ünite - '+ad,h=y+'-Akilli-Tahta.html';
  return `<article class="k" id="${id}"><a class="kp" href="${h}" target="_blank" rel="noopener" data-sayac="yok" tabindex="-1" aria-hidden="true"><img alt="" loading="lazy" width="960" height="540" src="kapak/${f}.webp"></a><p class="un">${no}. Ünite · ${sl} slayt</p><h3>${ad}</h3><p class="a">${ac}</p>
-<div class="d"><a style="--k:#2F6B4C" href="${h}" target="_blank" rel="noopener">Tahtada aç<small>Tarayıcıda açılır</small></a><a style="--k:#274D83" href="${h}" download="${tam} (akıllı tahta).html">Tahta dosyası<small>${hm} MB</small></a><a style="--k:#A2432F" href="${y}.pptx" download="${tam} (PowerPoint).pptx">PowerPoint<small>${pm} MB</small></a><button type="button" style="--k:#6B4A86" data-paylas="${tam} · Ders Sunumu" data-yer="#${id}">Paylaş<small>Bağlantı gönder</small></button></div></article>`}
+<div class="d"><a style="--k:#2F6B4C" href="${h}" target="_blank" rel="noopener">Tahtada aç<small>Tarayıcıda açılır</small></a><a style="--k:#274D83" href="${h}" download="${tam} (akıllı tahta).html">İndir<small>${hm} MB</small></a><button type="button" style="--k:#6B4A86" data-paylas="${tam} · Ders Sunumu" data-yer="#${id}">Paylaş<small>Bağlantı gönder</small></button></div></article>`}
 let onceki='';
 function dugme(yer,liste,secili,adres,ust,renk){const e=$(yer),im=liste.map(adres).join();e.classList.toggle('yeni',e.dataset.im!==im);e.dataset.im=im;e.style.setProperty('--n',liste.length);e.classList.toggle('bes',liste.length===5);e.classList.toggle('acik',!!secili&&liste.length>1);
  e.innerHTML=liste.map(x=>`<a href="#${x===secili?ust:adres(x)}" style="--c:${renk(x)}" class="${x===secili?'on':''}${dolu(x)?'':' bos'}" aria-expanded="${x===secili}">${x.ad}${dolu(x)?'':'<small>Hazırlanıyor</small>'}</a>`).join('')}
