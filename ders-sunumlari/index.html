@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ders Sunumları · Mehmet Ali Sukas</title>
-<meta name="description" content="Din dersleri için ünite ünite ders sunumları: akıllı tahtada tıklayarak ilerleyen sürüm ve PowerPoint dosyası.">
+<meta name="description" content="Din dersleri için ünite ünite ders sunumları: akıllı tahtada tıklayarak ilerleyen sürüm, sesli anlatımlı sürüm ve PowerPoint dosyası.">
 <link rel="icon" href="/dkab/ortak/simge/sunum.webp">
 <style>
 *{box-sizing:border-box}
@@ -33,7 +33,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24p
 </head><body>
 <header><img alt="" width="92" height="92" src="/dkab/ortak/simge/sunum.webp"><h1>Ders Sunumları</h1><p>Ünite ünite, akıllı tahta ve PowerPoint için</p></header>
 <main>
-<div class="bilgi"><b>Tahtada aç</b> sunumu tarayıcıda tıklayarak ilerletir. <b>Tahta dosyası</b> indirilince internetsiz de açılır. <b>PowerPoint</b> dosyasını kendi dersinize göre düzenleyebilirsiniz.</div>
+<div class="bilgi"><b>Tahtada aç</b> sunumu tarayıcıda tıklayarak ilerletir. <b>Sesli izle</b> sunumu Burak ve Ayşe’nin anlatımıyla kendiliğinden ilerletir. <b>Tahta dosyası</b> ve <b>Sesli dosya</b> indirilince internetsiz de açılır. <b>PowerPoint</b> dosyasını kendi dersinize göre düzenleyebilirsiniz.</div>
 <nav class="ders" id="ders" aria-label="Dersler"></nav>
 <div id="liste"></div>
 </main>
@@ -41,11 +41,11 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24p
 <script>
 // YENİ SUNUM EKLEME: dosyaları <ders>/<n>-sinif/ klasörüne, kapağı kapak/ klasörüne (960x540 webp) koyun, aşağıya bir satır yazın.
 // Dosya adları: <ad>.pptx, <ad>-Akilli-Tahta.html, kapak/<ad>.webp. İçinde sunum olmayan ders ve sınıf sayfada görünmez.
-// unite satırı: [ünite no, ünite adı, slayt sayısı, dosya adı, kısa açıklama, pptx MB, html MB]
+// unite satırı: [ünite no, ünite adı, slayt sayısı, dosya adı, kısa açıklama, pptx MB, html MB, sesli MB, sesli süre (dk)]; sesli sürüm (<ad>-Sesli.html) yoksa son ikisi yazılmaz
 const DERSLER=[
  {k:'dkab',ad:'Din Kültürü (Ortaokul)',b:'Din Kültürü ve Ahlak Bilgisi',c:'#2F6B4C',siniflar:[
   {n:'5-sinif',ad:'5. Sınıf',unite:[
-   [1,'Allah İnancı',51,'5-Sinif-1-Unite-Allah-Inanci','Evrendeki düzen, tevhit, güzel isimler ve İhlâs suresi',12,8],
+   [1,'Allah İnancı',51,'5-Sinif-1-Unite-Allah-Inanci','Evrendeki düzen, tevhit, güzel isimler ve İhlâs suresi',12,8,23,27],
    [2,'Namaz',46,'5-Sinif-2-Unite-Namaz','Namazın anlamı, kılınışı, kazandırdıkları ve Tahiyyat duası',17,8],
    [3,'Kur’an-ı Kerim',50,'5-Sinif-3-Unite-Kuran-i-Kerim','Kur’an’ın iç düzeni, temel özellikleri, ana konuları ve Kevser suresi',8,6],
    [4,'Peygamber Kıssaları',51,'5-Sinif-4-Unite-Peygamber-Kissalari','Allah’ın elçileri, kıssalardan öğütler ve Kureyş suresi',8,7],
@@ -56,9 +56,9 @@ const DERSLER=[
  {k:'ahlak',ad:'Ahlak ve Vatandaşlık',c:'#8A2F5B',siniflar:[]}
 ];
 const $=i=>document.getElementById(i),DOLU=DERSLER.filter(d=>d.siniflar.some(s=>s.unite.length));
-function kart(d,s,u){const [no,ad,sl,f,ac,pm,hm]=u,y=d.k+'/'+s.n+'/'+f,id=d.k+'-'+parseInt(s.n)+'-'+no,tam=s.ad+' '+no+'. Ünite - '+ad,h=y+'-Akilli-Tahta.html';
+function kart(d,s,u){const [no,ad,sl,f,ac,pm,hm,vm,vd]=u,y=d.k+'/'+s.n+'/'+f,id=d.k+'-'+parseInt(s.n)+'-'+no,tam=s.ad+' '+no+'. Ünite - '+ad,h=y+'-Akilli-Tahta.html',v=y+'-Sesli.html';
  return `<article class="k" id="${id}"><a class="kp" href="${h}" target="_blank" rel="noopener" data-sayac="yok" tabindex="-1" aria-hidden="true"><img alt="" loading="lazy" width="960" height="540" src="kapak/${f}.webp"></a><p class="un">${no}. Ünite · ${sl} slayt</p><h3>${ad}</h3><p class="a">${ac}</p>
-<div class="d"><a style="--k:#2F6B4C" href="${h}" target="_blank" rel="noopener">Tahtada aç<small>Tıklayarak ilerler</small></a><a style="--k:#274D83" href="${h}" download="${tam} (akıllı tahta).html">Tahta dosyası<small>${hm} MB</small></a><a style="--k:#A2432F" href="${y}.pptx" download="${tam} (PowerPoint).pptx">PowerPoint<small>${pm} MB</small></a><button type="button" style="--k:#6B4A86" data-paylas="${tam} · Ders Sunumu" data-yer="#${id}">Paylaş<small>Bağlantı gönder</small></button></div></article>`}
+<div class="d"><a style="--k:#2F6B4C" href="${h}" target="_blank" rel="noopener">Tahtada aç<small>Tıklayarak ilerler</small></a>${vm?`<a style="--k:#80601B" href="${v}" target="_blank" rel="noopener">Sesli izle<small>Burak ve Ayşe, ${vd} dk</small></a>`:''}<a style="--k:#274D83" href="${h}" download="${tam} (akıllı tahta).html">Tahta dosyası<small>${hm} MB</small></a>${vm?`<a style="--k:#1F6F7A" href="${v}" download="${tam} (sesli akıllı tahta).html">Sesli dosya<small>${vm} MB</small></a>`:''}<a style="--k:#A2432F" href="${y}.pptx" download="${tam} (PowerPoint).pptx">PowerPoint<small>${pm} MB</small></a><button type="button" style="--k:#6B4A86" data-paylas="${tam} · Ders Sunumu" data-yer="#${id}">Paylaş<small>Bağlantı gönder</small></button></div></article>`}
 function goster(){const h=location.hash.slice(1),d=DOLU.find(x=>h===x.k||h.startsWith(x.k+'-'))||DOLU[0];
  $('ders').hidden=DOLU.length<2;$('ders').style.display=DOLU.length<2?'none':'';
  $('ders').innerHTML=DOLU.map(x=>`<a href="#${x.k}" style="--c:${x.c}"${x===d?' class="on" aria-current="true"':''}>${x.ad}</a>`).join('');
