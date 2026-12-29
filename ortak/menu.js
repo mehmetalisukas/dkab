@@ -31,6 +31,7 @@
   (ev?'<button type="button" class="ab-p"><b aria-hidden="true">↗</b>Paylaş</button>':'<a href="'+gHref+'" class="ab-g"><b aria-hidden="true">←</b>Geri</a>')+
   '<a href="'+K+'dkab/"><b aria-hidden="true">⌂</b>Ana sayfa</a>'+
   '<button type="button" class="ab-mn" aria-expanded="false" aria-controls="up"><b aria-hidden="true">☰</b>Bölümler</button>'+
+  (ev?'':'<button type="button" class="ab-p"><b aria-hidden="true">↗</b>Paylaş</button>')+
   '<button type="button" class="ab-y"><b aria-hidden="true">↑</b>Yukarı</button></div>');
  var ort=e('<div id="up-ort"></div>');
  var up=e('<div id="up" role="dialog" aria-modal="true" aria-label="Bölümler"><div class="up-tut"></div><h2>Bölümler</h2><div class="up-gr">'+
@@ -51,9 +52,19 @@
  document.addEventListener('keydown',function(k){if(k.key==='Escape')ac(false);});
  [ub.querySelector('.ub-geri'),ab.querySelector('.ab-g')].forEach(function(a){if(a)a.addEventListener('click',geri);});
  var pb=ab.querySelector('.ab-p');
- if(pb)pb.addEventListener('click',function(){var u=K+'dkab/',t='DKAB Ders Materyalleri';
+ if(!ev)ab.classList.add('ab-5');
+ /* Paylaş: alt çubuktaki düğme bulunulan sayfayı, [data-paylas="ad"] düğmesi o programın sayfasını paylaşır. */
+ function bildir(m){var t=document.createElement('div');t.id='py-not';t.setAttribute('role','status');t.textContent=m;bd.appendChild(t);setTimeout(function(){t.remove();},2600);}
+ function paylas(t,u){
   if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});return;}
-  window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener');});
+  function wa(){window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener');}
+  if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){bildir('Bağlantı kopyalandı');},wa);else wa();}
+ function sayfaAdi(){var d=document.querySelector('[data-paylas]');if(d)return d.getAttribute('data-paylas');
+  if(location.hash){var h=[].filter.call(document.querySelectorAll('main h2'),function(x){return x.offsetParent;})[0];if(h)return (ak?ak.ad+' · ':'')+h.textContent.trim();}
+  return ak?'DKAB Materyalleri · '+ak.ad:document.title;}
+ function sayfaUrl(){return location.origin+location.pathname+location.hash;}
+ if(pb)pb.addEventListener('click',function(){if(ev)paylas('DKAB Ders Materyalleri',K+'dkab/');else paylas(sayfaAdi(),sayfaUrl());});
+ document.addEventListener('click',function(k){var d=k.target.closest&&k.target.closest('[data-paylas]');if(d)paylas(d.getAttribute('data-paylas'),location.origin+location.pathname);});
  ab.querySelector('.ab-y').addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
  /* Dosya önizleme (Kapat düğmeli) ve telefonda gerçek indirme */
  if(!window.__onizleme){var oj=document.createElement('script');oj.src='/dkab/ortak/onizleme.js';document.head.appendChild(oj);}
