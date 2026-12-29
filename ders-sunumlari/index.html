@@ -13,14 +13,19 @@ header h1{margin:8px 0 0;font-size:clamp(1.7rem,3.6vw,2.4rem)}
 header p{margin:6px 0 0;color:#CCD5EA;font-size:1.05rem}
 main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:26px 16px 40px}
 .bilgi{max-width:860px;margin:0 auto 24px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:14px 18px;text-align:center;color:#4a4231}
-.ders{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 0 24px}
-.ders a{display:flex;align-items:center;min-height:52px;padding:0 22px;border-radius:14px;background:#fff;color:var(--c);font-weight:800;text-decoration:none;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 40%,#fff),0 4px 0 color-mix(in srgb,var(--c) 45%,#000)}
-.ders a.on{background:var(--c);color:#fff}
+.sec1,.sec2,.sec3{display:grid;gap:12px;margin:0 auto 16px;width:100%}
+.sec1{grid-template-columns:1fr 1fr;max-width:620px}.sec2{grid-template-columns:repeat(var(--n,4),minmax(0,1fr));max-width:min(1040px,calc(var(--n,4)*320px))}.sec3{grid-template-columns:repeat(var(--n,4),minmax(0,1fr));max-width:calc(var(--n,4)*170px);margin-bottom:28px}
+.sec a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:58px;padding:8px 10px;border-radius:14px;background:#fff;color:var(--c);font-weight:800;line-height:1.25;text-decoration:none;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 40%,#fff),0 4px 0 color-mix(in srgb,var(--c) 45%,#000)}
+.sec1 a{min-height:66px;font-size:1.3rem}.sec small{font-weight:600;font-size:.8rem;opacity:.85}
+.sec a.on{background:var(--c);color:#fff}
+.sec a.bos:not(.on){color:#5b6476;box-shadow:inset 0 0 0 2px #d9d4c9}
+.yok{max-width:620px;margin:10px auto 40px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 20px;text-align:center;font-size:1.1rem;color:#4a4231}
+@media(max-width:720px){.sec2,.sec3{grid-template-columns:1fr 1fr}}
 .sinif{margin:0 0 34px;scroll-margin-top:84px}
 .sinif h2{margin:0 0 18px;text-align:center;font-size:clamp(1.4rem,3vw,1.8rem);color:var(--c)}
 .gr{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
 .k{flex:0 1 380px;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:18px;padding:16px;text-align:center;box-shadow:0 3px 10px rgba(20,30,50,.06);scroll-margin-top:84px}
-.k.sec{outline:4px solid var(--gold);outline-offset:3px}
+.k.sec0{outline:4px solid var(--gold);outline-offset:3px}
 .k .kp{display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#dfe5ee}.k img{display:block;width:100%;height:100%;object-fit:cover}
 .k .un{margin:14px 0 0;font-weight:800;color:#80601B}.k h3{margin:2px 0 0;font-size:1.3rem;line-height:1.25;color:var(--c)}
 .k .a{margin:6px 0 16px;color:var(--mut)}
@@ -34,36 +39,41 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24p
 <header><img alt="" width="92" height="92" src="/dkab/ortak/simge/sunum.webp"><h1>Ders Sunumları</h1><p>Ünite ünite, akıllı tahta ve PowerPoint için</p></header>
 <main>
 <div class="bilgi"><b>Tahtada aç</b> sunumu tarayıcıda tıklayarak ilerletir. <b>Sesli izle</b> sunumu Burak ve Ayşe’nin anlatımıyla kendiliğinden ilerletir. <b>Tahta dosyası</b> ve <b>Sesli dosya</b> indirilince internetsiz de açılır. <b>PowerPoint</b> dosyasını kendi dersinize göre düzenleyebilirsiniz.</div>
-<nav class="ders" id="ders" aria-label="Dersler"></nav>
+<nav class="sec sec1" id="kademe" aria-label="Kademe"></nav>
+<nav class="sec sec2" id="ders" aria-label="Ders"></nav>
+<nav class="sec sec3" id="snf" aria-label="Sınıf"></nav>
 <div id="liste"></div>
 </main>
 <footer>Hazırlayan <b>Mehmet Ali Sukas</b> · DKAB Öğretmeni</footer>
 <script>
 // YENİ SUNUM EKLEME: dosyaları <ders>/<n>-sinif/ klasörüne, kapağı kapak/ klasörüne (960x540 webp) koyun, aşağıya bir satır yazın.
-// Dosya adları: <ad>.pptx, <ad>-Akilli-Tahta.html, kapak/<ad>.webp. İçinde sunum olmayan ders ve sınıf sayfada görünmez.
+// Dosya adları: <ad>.pptx, <ad>-Akilli-Tahta.html, kapak/<ad>.webp. Düzen: kademe (Ortaokul, Lise), ders, sınıf. İçinde sunum olmayan sınıf "Hazırlanıyor" görünür, sunum eklenince kendiliğinden açılır.
+// Seçmeli derslerde sınıf yerine kitap ya da düzey yazılır. Bağlantılar: #ortaokul, #lise, #dkab, #dkab-5, #dkab-5-3
 // unite satırı: [ünite no, ünite adı, slayt sayısı, dosya adı, kısa açıklama, pptx MB, html MB, sesli MB, sesli süre (dk)]; sesli sürüm (<ad>-Sesli.html) yoksa son ikisi yazılmaz
+const KADEME=[{k:'ortaokul',ad:'Ortaokul',c:'#2F6B4C'},{k:'lise',ad:'Lise',c:'#323F85'}];
+const bos=(...x)=>x.map(ad=>({n:parseInt(ad)+'-sinif',ad,unite:[]}));
 const DERSLER=[
- {k:'dkab',ad:'Din Kültürü (Ortaokul)',b:'Din Kültürü ve Ahlak Bilgisi',c:'#2F6B4C',siniflar:[
+ {k:'dkab',kd:'ortaokul',ad:'Din Kültürü',b:'Din Kültürü ve Ahlak Bilgisi',c:'#2F6B4C',siniflar:[
   {n:'5-sinif',ad:'5. Sınıf',unite:[
-   [1,'Allah İnancı',51,'5-Sinif-1-Unite-Allah-Inanci','Evrendeki düzen, tevhit, güzel isimler ve İhlâs suresi',12,8,23,27],
-   [2,'Namaz',46,'5-Sinif-2-Unite-Namaz','Namazın anlamı, kılınışı, kazandırdıkları ve Tahiyyat duası',17,8],
-   [3,'Kur’an-ı Kerim',50,'5-Sinif-3-Unite-Kuran-i-Kerim','Kur’an’ın iç düzeni, temel özellikleri, ana konuları ve Kevser suresi',8,6],
-   [4,'Peygamber Kıssaları',51,'5-Sinif-4-Unite-Peygamber-Kissalari','Allah’ın elçileri, kıssalardan öğütler ve Kureyş suresi',8,7],
-   [5,'Mimarimizde Dinî Motifler',54,'5-Sinif-5-Unite-Mimarimizde-Dini-Motifler','Dinin mimariye etkisi, caminin bölümleri ve cami örnekleri',10,11]]}]},
- {k:'lise',ad:'Din Kültürü (Lise)',b:'Din Kültürü ve Ahlak Bilgisi',c:'#323F85',siniflar:[]},
- {k:'siyer',ad:'Peygamberimizin Hayatı',c:'#8A5A1E',siniflar:[]},
- {k:'tdb',ad:'Temel Dinî Bilgiler',c:'#1F6F7A',siniflar:[]},
- {k:'ahlak',ad:'Ahlak ve Vatandaşlık',c:'#8A2F5B',siniflar:[]}
+   [1,'Allah İnancı',51,'5-Sinif-1-Unite-Allah-Inanci','Evrendeki düzen, tevhit, güzel isimler ve İhlâs suresi',11,8,23,27],
+   [2,'Namaz',46,'5-Sinif-2-Unite-Namaz','Namazın anlamı, kılınışı, kazandırdıkları ve Tahiyyat duası',18,8,21,23],
+   [3,'Kur’an-ı Kerim',50,'5-Sinif-3-Unite-Kuran-i-Kerim','Kur’an’ın iç düzeni, temel özellikleri, ana konuları ve Kevser suresi',8,6,22,29],
+   [4,'Peygamber Kıssaları',51,'5-Sinif-4-Unite-Peygamber-Kissalari','Allah’ın elçileri, kıssalardan öğütler ve Kureyş suresi',7,7,24,30],
+   [5,'Mimarimizde Dinî Motifler',54,'5-Sinif-5-Unite-Mimarimizde-Dini-Motifler','Dinin mimariye etkisi, caminin bölümleri ve cami örnekleri',9,11,24,28]]},...bos('6. Sınıf','7. Sınıf','8. Sınıf')]},
+ {k:'siyer',kd:'ortaokul',ad:'Peygamberimizin Hayatı',c:'#8A5A1E',siniflar:bos('5. Sınıf','6. Sınıf','7. Sınıf','8. Sınıf')},
+ {k:'tdb',kd:'ortaokul',ad:'Temel Dinî Bilgiler',c:'#1F6F7A',siniflar:[{n:'1-kitap',ad:'1. Kitap',unite:[]},{n:'2-kitap',ad:'2. Kitap',unite:[]}]},
+ {k:'ahlak',kd:'ortaokul',ad:'Ahlak ve Vatandaşlık',c:'#8A2F5B',siniflar:[{n:'1-duzey',ad:'1. Düzey',unite:[]},{n:'2-duzey',ad:'2. Düzey',unite:[]}]},
+ {k:'lise-dkab',kd:'lise',ad:'Din Kültürü',b:'Din Kültürü ve Ahlak Bilgisi',c:'#323F85',siniflar:bos('9. Sınıf','10. Sınıf','11. Sınıf','12. Sınıf')}
 ];
-const $=i=>document.getElementById(i),DOLU=DERSLER.filter(d=>d.siniflar.some(s=>s.unite.length));
+const $=i=>document.getElementById(i),dolu=x=>x.unite?x.unite.length>0:(x.siniflar||DERSLER.filter(d=>d.kd===x.k)).some(dolu),ilk=a=>a.find(dolu)||a[0];
 function kart(d,s,u){const [no,ad,sl,f,ac,pm,hm,vm,vd]=u,y=d.k+'/'+s.n+'/'+f,id=d.k+'-'+parseInt(s.n)+'-'+no,tam=s.ad+' '+no+'. Ünite - '+ad,h=y+'-Akilli-Tahta.html',v=y+'-Sesli.html';
  return `<article class="k" id="${id}"><a class="kp" href="${h}" target="_blank" rel="noopener" data-sayac="yok" tabindex="-1" aria-hidden="true"><img alt="" loading="lazy" width="960" height="540" src="kapak/${f}.webp"></a><p class="un">${no}. Ünite · ${sl} slayt</p><h3>${ad}</h3><p class="a">${ac}</p>
 <div class="d"><a style="--k:#2F6B4C" href="${h}" target="_blank" rel="noopener">Tahtada aç<small>Tıklayarak ilerler</small></a>${vm?`<a style="--k:#80601B" href="${v}" target="_blank" rel="noopener">Sesli izle<small>Burak ve Ayşe, ${vd} dk</small></a>`:''}<a style="--k:#274D83" href="${h}" download="${tam} (akıllı tahta).html">Tahta dosyası<small>${hm} MB</small></a>${vm?`<a style="--k:#1F6F7A" href="${v}" download="${tam} (sesli akıllı tahta).html">Sesli dosya<small>${vm} MB</small></a>`:''}<a style="--k:#A2432F" href="${y}.pptx" download="${tam} (PowerPoint).pptx">PowerPoint<small>${pm} MB</small></a><button type="button" style="--k:#6B4A86" data-paylas="${tam} · Ders Sunumu" data-yer="#${id}">Paylaş<small>Bağlantı gönder</small></button></div></article>`}
-function goster(){const h=location.hash.slice(1),d=DOLU.find(x=>h===x.k||h.startsWith(x.k+'-'))||DOLU[0];
- $('ders').hidden=DOLU.length<2;$('ders').style.display=DOLU.length<2?'none':'';
- $('ders').innerHTML=DOLU.map(x=>`<a href="#${x.k}" style="--c:${x.c}"${x===d?' class="on" aria-current="true"':''}>${x.ad}</a>`).join('');
- $('liste').innerHTML=d.siniflar.filter(s=>s.unite.length).map(s=>`<section class="sinif" id="${d.k}-${parseInt(s.n)}" style="--c:${d.c}"><h2>${s.ad} ${d.b||d.ad}</h2><div class="gr">${s.unite.map(u=>kart(d,s,u)).join('')}</div></section>`).join('');
- const e=h&&h!==d.k&&$(h);if(e){if(e.classList.contains('k'))e.classList.add('sec');setTimeout(()=>e.scrollIntoView({block:e.classList.contains('k')?'center':'start'}),60)}}
+function dugme(yer,liste,secili,adres,renk){$(yer).style.setProperty('--n',liste.length);$(yer).innerHTML=liste.map(x=>`<a href="#${adres(x)}" style="--c:${renk(x)}" class="${x===secili?'on':''}${dolu(x)?'':' bos'}"${x===secili?' aria-current="true"':''}>${x.ad}${dolu(x)?'':'<small>Hazırlanıyor</small>'}</a>`).join('')}
+function goster(){const h=location.hash.slice(1),dk=[...DERSLER].sort((a,b)=>b.k.length-a.k.length).find(x=>h===x.k||h.startsWith(x.k+'-')),km=KADEME.find(x=>x.k===(dk?dk.kd:h))||KADEME[0],dl=DERSLER.filter(x=>x.kd===km.k),d=dk||ilk(dl),no=parseInt(h.slice(d.k.length+1)),s=dk&&d.siniflar.find(x=>parseInt(x.n)===no)||ilk(d.siniflar);
+ dugme('kademe',KADEME,km,x=>x.k,x=>x.c);dugme('ders',dl,d,x=>x.k,x=>x.c);dugme('snf',d.siniflar,s,x=>d.k+'-'+parseInt(x.n),()=>d.c);
+ $('liste').innerHTML=`<section class="sinif" id="${d.k}-${parseInt(s.n)}" style="--c:${d.c}"><h2>${/sinif/.test(s.n)?s.ad+' '+(d.b||d.ad):d.ad+', '+s.ad}</h2>${dolu(s)?`<div class="gr">${s.unite.map(u=>kart(d,s,u)).join('')}</div>`:'<p class="yok">Bu sunumlar hazırlanıyor. Tamamlandıkça buraya eklenecek.</p>'}</section>`;
+ const e=/-\d+-\d+$/.test(h)&&$(h);if(e){e.classList.add('sec0');setTimeout(()=>e.scrollIntoView({block:'center'}),60)}}
 addEventListener('hashchange',goster);goster();
 </script>
 <script src="/dkab-etkinlik-setleri/sayac.js"></script>
