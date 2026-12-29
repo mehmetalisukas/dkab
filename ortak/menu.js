@@ -66,6 +66,8 @@
  if(pb)pb.addEventListener('click',function(){if(ev)paylas('DKAB Ders Materyalleri',K+'dkab/');else paylas(sayfaAdi(),sayfaUrl());});
  document.addEventListener('click',function(k){var d=k.target.closest&&k.target.closest('[data-paylas]');if(d)paylas(d.getAttribute('data-paylas'),location.origin+location.pathname);});
  ab.querySelector('.ab-y').addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+ /* Kandil haftası açılır penceresi (tarihi geçince kendiliğinden susar) */
+ var kj=document.createElement('script');kj.src='/dkab/ortak/kandil.js';document.head.appendChild(kj);
  /* Dosya önizleme (Kapat düğmeli) ve telefonda gerçek indirme */
  if(!window.__onizleme){var oj=document.createElement('script');oj.src='/dkab/ortak/onizleme.js';document.head.appendChild(oj);}
 })();
