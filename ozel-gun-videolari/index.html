@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Özel Gün Videoları · Mehmet Ali Sukas</title>
+<meta name="description" content="Kandiller ve özel günler için sınıfta izletilecek sesli anlatım videoları.">
+<link rel="icon" href="/dkab/ortak/simge/ozel-gun.webp">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d2433;--mut:#5b6476;--bg:#f4f2ee;--line:#e4dfd5;--gold:#A88536;--c:#8A2F5B}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;line-height:1.5}
+header{background:linear-gradient(135deg,#2B3346,#3B4560);color:#fff;text-align:center;padding:30px 16px 28px;border-bottom:4px solid var(--gold)}
+header img{width:92px;height:92px;border-radius:24px;border:3px solid rgba(255,255,255,.85)}
+header h1{margin:8px 0 0;font-size:clamp(1.7rem,3.6vw,2.4rem)}
+header p{margin:6px 0 0;color:#CCD5EA;font-size:1.05rem}
+main{flex:1;width:100%;max-width:1060px;margin:0 auto;padding:26px 16px 40px}
+.v{background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:18px;padding:22px;margin:0 0 24px;text-align:center;box-shadow:0 3px 10px rgba(20,30,50,.06);scroll-margin-top:84px}
+.v h2{margin:0;font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.2;color:var(--c)}
+.v .t{margin:6px 0 0;font-weight:800;color:#80601B}
+.v .a{margin:8px auto 16px;max-width:760px;color:var(--mut)}
+.v video{display:block;width:100%;aspect-ratio:16/9;background:#0a1030;border-radius:14px;box-shadow:0 0 0 3px var(--gold),0 10px 22px rgba(20,30,50,.25)}
+.d{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.d a,.d button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:68px;padding:10px;border:0;border-radius:16px;font:inherit;font-weight:800;font-size:1.1rem;line-height:1.25;color:#fff;text-decoration:none;background:var(--k);box-shadow:0 5px 0 color-mix(in srgb,var(--k) 55%,#000);cursor:pointer;touch-action:manipulation}
+.d small{font-weight:600;font-size:.82rem}.d :active{transform:translateY(4px);box-shadow:none}.d :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24px;border-top:1px solid var(--line);background:#fbfaf7}footer b{color:var(--ink)}
+@media(max-width:700px){.d{grid-template-columns:1fr}.v{padding:18px 14px}}
+</style><link rel="stylesheet" href="/dkab/ortak/tasarim.css">
+</head><body>
+<header><img alt="" width="92" height="92" src="/dkab/ortak/simge/ozel-gun.webp"><h1>Özel Gün Videoları</h1><p>Kandiller ve özel günler için sınıfta izletilecek sesli anlatımlar</p></header>
+<main id="liste"></main>
+<footer>Hazırlayan <b>Mehmet Ali Sukas</b> · DKAB Öğretmeni</footer>
+<script>
+// Yeni video için listeye bir satır ekleyin; en yakın özel gün üstte dursun. tahta isteğe bağlıdır.
+const KN='/dkab-etkinlik-setleri/kandil/';
+const VIDEOLAR=[
+ {k:'mirac',ad:'Miraç Kandili: Göğe Yükseliş',tarih:'4 Ocak 2027 Pazartesi gecesi · 6 dk 22 sn',
+  ac:'Hüzün Yılı, haritada Mekke’den Kudüs’e İsrâ yolculuğu, Miraç ve üç hediyesi, Hz. Ebû Bekir’in tasdiki. Sonunda düşünme süreli üç soru var.',
+  video:KN+'Mirac-Goge-Yukselis-Sesli-Video.mp4',kapak:KN+'onizleme/mirac-video.jpg',dosya:'Miraç - Göğe Yükseliş (video).mp4',mb:'63 MB',
+  tahta:KN+'Mirac-Goge-Yukselis-Akilli-Tahta.html'}
+];
+document.getElementById('liste').innerHTML=VIDEOLAR.map(v=>`<section class="v" id="${v.k}"><h2>${v.ad}</h2><p class="t">${v.tarih}</p><p class="a">${v.ac}</p>
+<video controls playsinline preload="none" poster="${v.kapak}" src="${v.video}"></video>
+<div class="d"><a style="--k:#274D83" href="${v.video}" download="${v.dosya}" data-sayac="indir">Videoyu indir<small>MP4 · ${v.mb}</small></a>${v.tahta?`<a style="--k:#2F6B4C" href="${v.tahta}" target="_blank" rel="noopener">Akıllı tahtada aç<small>Sahne atlama, altyazı, cevap düğmesi</small></a>`:''}<button type="button" style="--k:#8A2F5B" data-paylas="${v.ad}">Paylaş<small>Bağlantıyı gönderin</small></button></div></section>`).join('');
+// Aynı anda tek video oynasın
+document.addEventListener('play',e=>document.querySelectorAll('video').forEach(x=>x!==e.target&&x.pause()),true);
+if(location.hash){const h=document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView()}
+</script>
+<script src="/dkab-etkinlik-setleri/sayac.js"></script>
+<script src="/dkab/ortak/menu.js" defer></script>
+</body></html>

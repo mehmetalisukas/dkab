@@ -10,7 +10,7 @@
   sayfa:'https://mehmetalisukas.github.io/dkab-etkinlik-setleri/kandil/#mirac',
   kapak:'/dkab-etkinlik-setleri/kandil/onizleme/mirac-video.jpg'};
  var an=Date.now();
- if(an>=Date.parse(K.bitis)||/\/kandil\//.test(location.pathname)||!window.HTMLDialogElement)return;
+ if(an>=Date.parse(K.bitis)||/\/(kandil|ozel-gun-videolari)\//.test(location.pathname)||!window.HTMLDialogElement)return;
  var bugun=new Date(an+108e5).toISOString().slice(0,10),AN='dkab-kandil';
  try{if(localStorage.getItem(AN)===K.gun+'|'+bugun)return;localStorage.setItem(AN,K.gun+'|'+bugun);}catch(_){
   if(document.referrer.indexOf(location.origin)===0)return;}
