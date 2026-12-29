@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ders Sunumları · Mehmet Ali Sukas</title>
+<meta name="description" content="Din dersleri için ünite ünite ders sunumları: akıllı tahtada tıklayarak ilerleyen sürüm ve PowerPoint dosyası.">
+<link rel="icon" href="/dkab/ortak/simge/sunum.webp">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d2433;--mut:#5b6476;--bg:#f4f2ee;--line:#e4dfd5;--gold:#A88536}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;line-height:1.5}
+header{background:linear-gradient(135deg,#2B3346,#3B4560);color:#fff;text-align:center;padding:30px 16px 28px;border-bottom:4px solid var(--gold)}
+header img{width:92px;height:92px;border-radius:24px;border:3px solid rgba(255,255,255,.85)}
+header h1{margin:8px 0 0;font-size:clamp(1.7rem,3.6vw,2.4rem)}
+header p{margin:6px 0 0;color:#CCD5EA;font-size:1.05rem}
+main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:26px 16px 40px}
+.bilgi{max-width:860px;margin:0 auto 24px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:14px 18px;text-align:center;color:#4a4231}
+.ders{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 0 24px}
+.ders a{display:flex;align-items:center;min-height:52px;padding:0 22px;border-radius:14px;background:#fff;color:var(--c);font-weight:800;text-decoration:none;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 40%,#fff),0 4px 0 color-mix(in srgb,var(--c) 45%,#000)}
+.ders a.on{background:var(--c);color:#fff}
+.sinif{margin:0 0 34px;scroll-margin-top:84px}
+.sinif h2{margin:0 0 18px;text-align:center;font-size:clamp(1.4rem,3vw,1.8rem);color:var(--c)}
+.gr{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.k{flex:0 1 380px;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:18px;padding:16px;text-align:center;box-shadow:0 3px 10px rgba(20,30,50,.06);scroll-margin-top:84px}
+.k.sec{outline:4px solid var(--gold);outline-offset:3px}
+.k .kp{display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#dfe5ee}.k img{display:block;width:100%;height:100%;object-fit:cover}
+.k .un{margin:14px 0 0;font-weight:800;color:#80601B}.k h3{margin:2px 0 0;font-size:1.3rem;line-height:1.25;color:var(--c)}
+.k .a{margin:6px 0 16px;color:var(--mut)}
+.d{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:5px}
+.d a,.d button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;padding:8px 6px;border:0;border-radius:14px;font:inherit;font-weight:800;line-height:1.25;color:#fff;text-decoration:none;background:var(--k);box-shadow:0 5px 0 color-mix(in srgb,var(--k) 55%,#000);cursor:pointer;touch-action:manipulation}
+.d small{font-weight:600;font-size:.8rem}.d :active{transform:translateY(4px);box-shadow:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24px;border-top:1px solid var(--line);background:#fbfaf7}footer b{color:var(--ink)}
+</style><link rel="stylesheet" href="/dkab/ortak/tasarim.css">
+</head><body>
+<header><img alt="" width="92" height="92" src="/dkab/ortak/simge/sunum.webp"><h1>Ders Sunumları</h1><p>Ünite ünite, akıllı tahta ve PowerPoint için</p></header>
+<main>
+<div class="bilgi"><b>Tahtada aç</b> sunumu tarayıcıda tıklayarak ilerletir. <b>Tahta dosyası</b> indirilince internetsiz de açılır. <b>PowerPoint</b> dosyasını kendi dersinize göre düzenleyebilirsiniz.</div>
+<nav class="ders" id="ders" aria-label="Dersler"></nav>
+<div id="liste"></div>
+</main>
+<footer>Hazırlayan <b>Mehmet Ali Sukas</b> · DKAB Öğretmeni</footer>
+<script>
+// YENİ SUNUM EKLEME: dosyaları <ders>/<n>-sinif/ klasörüne, kapağı kapak/ klasörüne (960x540 webp) koyun, aşağıya bir satır yazın.
+// Dosya adları: <ad>.pptx, <ad>-Akilli-Tahta.html, kapak/<ad>.webp. İçinde sunum olmayan ders ve sınıf sayfada görünmez.
+// unite satırı: [ünite no, ünite adı, slayt sayısı, dosya adı, kısa açıklama, pptx MB, html MB]
+const DERSLER=[
+ {k:'dkab',ad:'Din Kültürü (Ortaokul)',b:'Din Kültürü ve Ahlak Bilgisi',c:'#2F6B4C',siniflar:[
+  {n:'5-sinif',ad:'5. Sınıf',unite:[
+   [1,'Allah İnancı',51,'5-Sinif-1-Unite-Allah-Inanci','Evrendeki düzen, tevhit, güzel isimler ve İhlâs suresi',12,8],
+   [2,'Namaz',46,'5-Sinif-2-Unite-Namaz','Namazın anlamı, kılınışı, kazandırdıkları ve Tahiyyat duası',17,8],
+   [3,'Kur’an-ı Kerim',50,'5-Sinif-3-Unite-Kuran-i-Kerim','Kur’an’ın iç düzeni, temel özellikleri, ana konuları ve Kevser suresi',8,6],
+   [4,'Peygamber Kıssaları',51,'5-Sinif-4-Unite-Peygamber-Kissalari','Allah’ın elçileri, kıssalardan öğütler ve Kureyş suresi',8,7],
+   [5,'Mimarimizde Dinî Motifler',54,'5-Sinif-5-Unite-Mimarimizde-Dini-Motifler','Dinin mimariye etkisi, caminin bölümleri ve cami örnekleri',10,11]]}]},
+ {k:'lise',ad:'Din Kültürü (Lise)',b:'Din Kültürü ve Ahlak Bilgisi',c:'#323F85',siniflar:[]},
+ {k:'siyer',ad:'Peygamberimizin Hayatı',c:'#8A5A1E',siniflar:[]},
+ {k:'tdb',ad:'Temel Dinî Bilgiler',c:'#1F6F7A',siniflar:[]},
+ {k:'ahlak',ad:'Ahlak ve Yurttaşlık',c:'#8A2F5B',siniflar:[]}
+];
+const $=i=>document.getElementById(i),DOLU=DERSLER.filter(d=>d.siniflar.some(s=>s.unite.length));
+function kart(d,s,u){const [no,ad,sl,f,ac,pm,hm]=u,y=d.k+'/'+s.n+'/'+f,id=d.k+'-'+parseInt(s.n)+'-'+no,tam=s.ad+' '+no+'. Ünite - '+ad,h=y+'-Akilli-Tahta.html';
+ return `<article class="k" id="${id}"><a class="kp" href="${h}" target="_blank" rel="noopener" data-sayac="yok" tabindex="-1" aria-hidden="true"><img alt="" loading="lazy" width="960" height="540" src="kapak/${f}.webp"></a><p class="un">${no}. Ünite · ${sl} slayt</p><h3>${ad}</h3><p class="a">${ac}</p>
+<div class="d"><a style="--k:#2F6B4C" href="${h}" target="_blank" rel="noopener">Tahtada aç<small>Tıklayarak ilerler</small></a><a style="--k:#274D83" href="${h}" download="${tam} (akıllı tahta).html">Tahta dosyası<small>${hm} MB</small></a><a style="--k:#A2432F" href="${y}.pptx" download="${tam} (PowerPoint).pptx">PowerPoint<small>${pm} MB</small></a><button type="button" style="--k:#6B4A86" data-paylas="${tam} · Ders Sunumu" data-yer="#${id}">Paylaş<small>Bağlantı gönder</small></button></div></article>`}
+function goster(){const h=location.hash.slice(1),d=DOLU.find(x=>h===x.k||h.startsWith(x.k+'-'))||DOLU[0];
+ $('ders').hidden=DOLU.length<2;$('ders').style.display=DOLU.length<2?'none':'';
+ $('ders').innerHTML=DOLU.map(x=>`<a href="#${x.k}" style="--c:${x.c}"${x===d?' class="on" aria-current="true"':''}>${x.ad}</a>`).join('');
+ $('liste').innerHTML=d.siniflar.filter(s=>s.unite.length).map(s=>`<section class="sinif" id="${d.k}-${parseInt(s.n)}" style="--c:${d.c}"><h2>${s.ad} ${d.b||d.ad}</h2><div class="gr">${s.unite.map(u=>kart(d,s,u)).join('')}</div></section>`).join('');
+ const e=h&&h!==d.k&&$(h);if(e){if(e.classList.contains('k'))e.classList.add('sec');setTimeout(()=>e.scrollIntoView({block:e.classList.contains('k')?'center':'start'}),60)}}
+addEventListener('hashchange',goster);goster();
+</script>
+<script src="/dkab-etkinlik-setleri/sayac.js"></script>
+<script src="/dkab/ortak/menu.js" defer></script>
+</body></html>

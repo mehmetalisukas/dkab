@@ -10,6 +10,7 @@ Mehmet Ali Sukas'ın tüm ders materyallerinin ortak ana sayfası: https://mehme
 | Ders Özetleri | [UNITE-OZETLERI](https://github.com/mehmetalisukas/UNITE-OZETLERI) |
 | Panolar ve Etkinlik Setleri | [dkab-etkinlik-setleri](https://github.com/mehmetalisukas/dkab-etkinlik-setleri) |
 | Oyun Atölyesi | [oyun-atolyesi](https://github.com/mehmetalisukas/oyun-atolyesi) |
+| Ders Sunumları | bu depoda: [ders-sunumlari/](ders-sunumlari/) (yeni ünite: index.html içindeki DERSLER listesi) |
 | Sınavlar | bu depoda: [yazililar/](yazililar/) |
 | Yıllık ve Günlük Planlar | bu depoda: [planlar/](planlar/) |
 | Soru Atölyesi | bu depoda: [soru-atolyesi/](soru-atolyesi/) |

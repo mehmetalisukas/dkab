@@ -5,6 +5,7 @@
  var K='https://mehmetalisukas.github.io/';
  var B=[
   {y:'akilli-tahta/',ad:'Akıllı Tahta',ic:'akilli-tahta',c:'#347557'},
+  {y:'dkab/ders-sunumlari/',ad:'Ders Sunumları',ic:'sunum',c:'#5D6A1F'},
   {y:'UNITE-OZETLERI/',ad:'Özetler ve Testler',ic:'ozet-test',c:'#323F85'},
   {y:'dkab/yazililar/',ad:'Sınavlar',ic:'sinav',c:'#374DA4'},
   {y:'dkab-etkinlik-setleri/',ad:'Panolar ve Etkinlikler',ic:'pano',c:'#9A4038'},
@@ -59,12 +60,12 @@
   if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});return;}
   function wa(){window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener');}
   if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){bildir('Bağlantı kopyalandı');},wa);else wa();}
- function sayfaAdi(){var d=document.querySelector('[data-paylas]');if(d)return d.getAttribute('data-paylas');
+ function sayfaAdi(){var d=document.querySelector('[data-paylas]:not([data-yer])');if(d)return d.getAttribute('data-paylas');
   if(location.hash){var h=[].filter.call(document.querySelectorAll('main h2'),function(x){return x.offsetParent;})[0];if(h)return (ak?ak.ad+' · ':'')+h.textContent.trim();}
   return ak?'DKAB Materyalleri · '+ak.ad:document.title;}
  function sayfaUrl(){return location.origin+location.pathname+location.hash;}
  if(pb)pb.addEventListener('click',function(){if(ev)paylas('DKAB Ders Materyalleri',K+'dkab/');else paylas(sayfaAdi(),sayfaUrl());});
- document.addEventListener('click',function(k){var d=k.target.closest&&k.target.closest('[data-paylas]');if(d)paylas(d.getAttribute('data-paylas'),location.origin+location.pathname);});
+ document.addEventListener('click',function(k){var d=k.target.closest&&k.target.closest('[data-paylas]');if(d)paylas(d.getAttribute('data-paylas'),location.origin+location.pathname+(d.getAttribute('data-yer')||''));});
  ab.querySelector('.ab-y').addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
  /* Kandil haftası açılır penceresi (tarihi geçince kendiliğinden susar) */
  var kj=document.createElement('script');kj.src='/dkab/ortak/kandil.js';document.head.appendChild(kj);
