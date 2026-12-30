@@ -12,7 +12,7 @@ var UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA
 /* Bilgisayarda tarayıcının kendi PDF görüntüleyicisi (yazdırma, arama) çerçeve içinde kullanılır. */
 var YERLI=!IOS&&!AND&&navigator.pdfViewerEnabled===true;
 var DOSYA=/\.(pdf|zip|docx?|xlsx?|pptx?)$/i;
-var TIP={pdf:'application/pdf',zip:'application/zip',html:'text/html',doc:'application/msword',xls:'application/vnd.ms-excel',ppt:'application/vnd.ms-powerpoint',
+var TIP={pdf:'application/pdf',png:'image/png',zip:'application/zip',html:'text/html',doc:'application/msword',xls:'application/vnd.ms-excel',ppt:'application/vnd.ms-powerpoint',
  docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation'};
 
 var css='#onz,#onk{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}'+
