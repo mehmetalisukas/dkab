@@ -5,7 +5,7 @@
  var K='https://mehmetalisukas.github.io/';
  var B=[
   {y:'akilli-tahta/',ad:'Akıllı Tahta',ic:'akilli-tahta',c:'#347557'},
-  {y:'dkab/ders-sunumlari/',ad:'Ders Sunumları',ic:'sunum',c:'#5D6A1F'},
+  {y:'ders-sunumlari/',ad:'Ders Sunumları',ic:'sunum',c:'#5D6A1F'},
   {y:'UNITE-OZETLERI/',ad:'Özetler ve Testler',ic:'ozet-test',c:'#323F85'},
   {y:'dkab/yazililar/',ad:'Sınavlar',ic:'sinav',c:'#374DA4'},
   {y:'dkab-etkinlik-setleri/',ad:'Panolar ve Etkinlikler',ic:'pano',c:'#9A4038'},
