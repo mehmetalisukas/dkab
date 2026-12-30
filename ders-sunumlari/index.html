@@ -69,7 +69,15 @@ const DERSLER=[
    [4,'Peygamber Kıssaları',51,'5-Sinif-4-Unite-Peygamber-Kissalari','Allah’ın elçileri, kıssalardan öğütler ve Kureyş suresi',24],
    [5,'Mimarimizde Dinî Motifler',54,'5-Sinif-5-Unite-Mimarimizde-Dini-Motifler','Dinin mimariye etkisi, caminin bölümleri ve cami örnekleri',24]]},...bos('6. Sınıf','7. Sınıf','8. Sınıf')]},
  {k:'siyer',kd:'ortaokul',ad:'Peygamberimizin Hayatı',c:'#8A5A1E',siniflar:bos('5. Sınıf','6. Sınıf','7. Sınıf','8. Sınıf')},
- {k:'tdb',kd:'ortaokul',ad:'Temel Dinî Bilgiler',c:'#1F6F7A',siniflar:[{n:'1-kitap',ad:'1. Kitap',unite:[]},{n:'2-kitap',ad:'2. Kitap',unite:[]}]},
+ {k:'tdb',kd:'ortaokul',ad:'Temel Dinî Bilgiler',c:'#1F6F7A',siniflar:[{n:'1-kitap',ad:'1. Kitap',unite:[
+   [1,'Dinimiz İslam',69,'TDB-1-Kitap-1-Unite-Dinimiz-Islam','Kur’an ve sünnet, niçin inandığımız, mümin kimliği ve güzel isimler',31],
+   [2,'Hayatımız İbadet',71,'TDB-1-Kitap-2-Unite-Hayatimiz-Ibadet','İbadetin temel ilkeleri, hükümlerine göre ibadetler ve güzel isimler',10],
+   [3,'İslam Ölçülü Olmamızı İster',69,'TDB-1-Kitap-3-Unite-Islam-Olculu-Olmamizi-Ister','Mahremiyette, kardeşlikte ve tasarrufta ölçü, güzel isimler',9],
+   [4,'İslam’la Değerlenen Hayatımız',72,'TDB-1-Kitap-4-Unite-Islamla-Degerlenen-Hayatimiz','İrade, ilim, hayâ ve Allah’ın güzel isimleri',9]]},{n:'2-kitap',ad:'2. Kitap',unite:[
+   [1,'İslam ve Ahlak',78,'TDB-2-Kitap-1-Unite-Islam-ve-Ahlak','Allah’a, Peygamberimize, Kur’an’a ve topluma karşı sorumluluklarımız',10],
+   [2,'İslam ve Temizlik',69,'TDB-2-Kitap-2-Unite-Islam-ve-Temizlik','Temizliğin önemi ve çeşitleri, ibadete hazırlık ve güzel isimler',8],
+   [3,'İslam’ın Direği Namaz',85,'TDB-2-Kitap-3-Unite-Islamin-Diregi-Namaz','Namazın hükümleri, sehiv ve tilavet secdesi, dua, tesbih ve mescitler',11],
+   [4,'İslam ve Günlük Hayat',80,'TDB-2-Kitap-4-Unite-Islam-ve-Gunluk-Hayat','Edep ve hayâ, dostluk, şükür, kul hakkı ve güzel isimler',11]]}]},
  {k:'ahlak',kd:'ortaokul',ad:'Ahlak ve Vatandaşlık',c:'#8A2F5B',siniflar:[
   {n:'1-duzey',ad:'1. Düzey',unite:[
    [1,'Ahlaki Değerler ve Davranışlar',62,'Ahlak-1-Duzey-1-Tema-Ahlaki-Degerler-ve-Davranislar','Ahlakın kavramları ve kaynakları, olaylara ahlak gözüyle bakmak',31],
@@ -84,7 +92,7 @@ const DERSLER=[
  {k:'lise-dkab',kd:'lise',ad:'Din Kültürü',b:'Din Kültürü ve Ahlak Bilgisi',c:'#323F85',siniflar:bos('9. Sınıf','10. Sınıf','11. Sınıf','12. Sınıf')}
 ];
 const $=i=>document.getElementById(i),dolu=x=>x.unite?x.unite.length>0:(x.siniflar||DERSLER.filter(d=>d.kd===x.k)).some(dolu);
-function kart(d,s,u){const [no,ad,sl,f,ac,hm]=u,U=d.k==='ahlak'?'Tema':'Ünite',y=d.k+'/'+s.n+'/'+f,id=d.k+'-'+parseInt(s.n)+'-'+no,tam=(d.k==='ahlak'?d.ad+' ':'')+s.ad+' '+no+'. '+U+' - '+ad,h=y+'-Akilli-Tahta.html';
+function kart(d,s,u){const [no,ad,sl,f,ac,hm]=u,U=d.k==='ahlak'?'Tema':'Ünite',y=d.k+'/'+s.n+'/'+f,id=d.k+'-'+parseInt(s.n)+'-'+no,tam=(d.k==='ahlak'||d.k==='tdb'?d.ad+' ':'')+s.ad+' '+no+'. '+U+' - '+ad,h=y+'-Akilli-Tahta.html';
  return `<article class="k" id="${id}"><a class="kp" href="${h}" target="_blank" rel="noopener" data-sayac="yok" tabindex="-1" aria-hidden="true"><img alt="" loading="lazy" width="960" height="540" src="kapak/${f}.webp"></a><p class="un">${no}. ${U} · ${sl} slayt</p><h3>${ad}</h3><p class="a">${ac}</p>
 <div class="d"><a style="--k:#2F6B4C" href="${h}" target="_blank" rel="noopener">Tahtada aç<small>Tarayıcıda açılır</small></a><a style="--k:#274D83" href="${h}" download="${tam} (akıllı tahta).html">İndir<small>${hm} MB</small></a><button type="button" style="--k:#6B4A86" data-paylas="${tam} · Ders Sunumu" data-yer="#${id}">Paylaş<small>Bağlantı gönder</small></button></div></article>`}
 let onceki='';
