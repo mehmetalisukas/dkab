@@ -189,6 +189,6 @@ document.addEventListener('click',function(e){
  if(!inen&&!DOSYA.test(f))return;
  if(inen||uzanti(f)!=='pdf'){if(!IOS)return;e.preventDefault();iosIndir(u.href,a.getAttribute('download')||f);return;}
  e.preventDefault();var h=u.href.split('#')[0];
- ac({url:h,ad:a.dataset.ad||f,baslik:baslikBul(a,f),sayac:ikizSayac(h)});
+ ac({url:h,ad:a.dataset.ad||f,baslik:a.dataset.ad?a.dataset.ad.replace(/\.[a-z]+$/,''):baslikBul(a,f),sayac:ikizSayac(h)});
 });
 })();
