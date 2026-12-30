@@ -38,6 +38,7 @@ main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:26px 16px 40px}
 .d>:first-child{grid-column:1/-1}.d small{font-weight:600;font-size:.8rem}.d :active{transform:translateY(4px);box-shadow:none}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24px;border-top:1px solid var(--line);background:#fbfaf7}footer b{color:var(--ink)}
+@media(min-width:760px){.gr:has(>.k:nth-child(4):last-child){max-width:806px;margin-inline:auto}}
 </style><link rel="stylesheet" href="/dkab/ortak/tasarim.css">
 </head><body>
 <header><img alt="" width="92" height="92" src="/dkab/ortak/simge/sunum.webp"><h1>Ders Sunumları</h1><p>Ünite ünite, akıllı tahta için</p></header>
@@ -69,12 +70,22 @@ const DERSLER=[
    [5,'Mimarimizde Dinî Motifler',54,'5-Sinif-5-Unite-Mimarimizde-Dini-Motifler','Dinin mimariye etkisi, caminin bölümleri ve cami örnekleri',24]]},...bos('6. Sınıf','7. Sınıf','8. Sınıf')]},
  {k:'siyer',kd:'ortaokul',ad:'Peygamberimizin Hayatı',c:'#8A5A1E',siniflar:bos('5. Sınıf','6. Sınıf','7. Sınıf','8. Sınıf')},
  {k:'tdb',kd:'ortaokul',ad:'Temel Dinî Bilgiler',c:'#1F6F7A',siniflar:[{n:'1-kitap',ad:'1. Kitap',unite:[]},{n:'2-kitap',ad:'2. Kitap',unite:[]}]},
- {k:'ahlak',kd:'ortaokul',ad:'Ahlak ve Vatandaşlık',c:'#8A2F5B',siniflar:[{n:'1-duzey',ad:'1. Düzey',unite:[]},{n:'2-duzey',ad:'2. Düzey',unite:[]}]},
+ {k:'ahlak',kd:'ortaokul',ad:'Ahlak ve Vatandaşlık',c:'#8A2F5B',siniflar:[
+  {n:'1-duzey',ad:'1. Düzey',unite:[
+   [1,'Ahlaki Değerler ve Davranışlar',62,'Ahlak-1-Duzey-1-Tema-Ahlaki-Degerler-ve-Davranislar','Ahlakın kavramları ve kaynakları, olaylara ahlak gözüyle bakmak',31],
+   [2,'Toplumsal Yaşamda Ahlak ve Değerler',45,'Ahlak-1-Duzey-2-Tema-Toplumsal-Yasamda-Ahlak-ve-Degerler','Toplumda ahlak kuralları, davranışlarımızın etkisi, kültür ve din',4],
+   [3,'Birlikte Yaşamak ve Sorumluluklarımız',42,'Ahlak-1-Duzey-3-Tema-Birlikte-Yasamak-ve-Sorumluluklarimiz','Birlikte yaşama becerileri, sorumluluklar ve empati',4],
+   [4,'Vatandaşlık Bilinci ve Toplumsal Sorumluluk',39,'Ahlak-1-Duzey-4-Tema-Vatandaslik-Bilinci-ve-Toplumsal-Sorumluluk','Vatandaşlık kavramları, hak ve görevler, devlet ve vatandaş',2]]},
+  {n:'2-duzey',ad:'2. Düzey',unite:[
+   [1,'Ahlaki Değerler ve Davranışlar',44,'Ahlak-2-Duzey-1-Tema-Ahlaki-Degerler-ve-Davranislar','Örnek şahsiyetler, değişen ve değişmeyen değerler, güncel olaylar',6],
+   [2,'Toplumsal Yaşamda Ahlak ve Değerler',39,'Ahlak-2-Duzey-2-Tema-Toplumsal-Yasamda-Ahlak-ve-Degerler','Ahlaki ilkelerin önemi, sorunu anlamak ve ortak fayda ile çözmek',3],
+   [3,'Birlikte Yaşamak ve Sorumluluklarımız',39,'Ahlak-2-Duzey-3-Tema-Birlikte-Yasamak-ve-Sorumluluklarimiz','İhtiyaçlar ve kurumlar, dayanışma ve topluma hizmet projesi',4],
+   [4,'Vatandaşlık Bilinci ve Toplumsal Sorumluluk',40,'Ahlak-2-Duzey-4-Tema-Vatandaslik-Bilinci-ve-Toplumsal-Sorumluluk','Ortak sorunlar, dijital vatandaşlık, afet bilinci ve fırsat eşitliği',3]]}]},
  {k:'lise-dkab',kd:'lise',ad:'Din Kültürü',b:'Din Kültürü ve Ahlak Bilgisi',c:'#323F85',siniflar:bos('9. Sınıf','10. Sınıf','11. Sınıf','12. Sınıf')}
 ];
 const $=i=>document.getElementById(i),dolu=x=>x.unite?x.unite.length>0:(x.siniflar||DERSLER.filter(d=>d.kd===x.k)).some(dolu);
-function kart(d,s,u){const [no,ad,sl,f,ac,hm]=u,y=d.k+'/'+s.n+'/'+f,id=d.k+'-'+parseInt(s.n)+'-'+no,tam=s.ad+' '+no+'. Ünite - '+ad,h=y+'-Akilli-Tahta.html';
- return `<article class="k" id="${id}"><a class="kp" href="${h}" target="_blank" rel="noopener" data-sayac="yok" tabindex="-1" aria-hidden="true"><img alt="" loading="lazy" width="960" height="540" src="kapak/${f}.webp"></a><p class="un">${no}. Ünite · ${sl} slayt</p><h3>${ad}</h3><p class="a">${ac}</p>
+function kart(d,s,u){const [no,ad,sl,f,ac,hm]=u,U=d.k==='ahlak'?'Tema':'Ünite',y=d.k+'/'+s.n+'/'+f,id=d.k+'-'+parseInt(s.n)+'-'+no,tam=(d.k==='ahlak'?d.ad+' ':'')+s.ad+' '+no+'. '+U+' - '+ad,h=y+'-Akilli-Tahta.html';
+ return `<article class="k" id="${id}"><a class="kp" href="${h}" target="_blank" rel="noopener" data-sayac="yok" tabindex="-1" aria-hidden="true"><img alt="" loading="lazy" width="960" height="540" src="kapak/${f}.webp"></a><p class="un">${no}. ${U} · ${sl} slayt</p><h3>${ad}</h3><p class="a">${ac}</p>
 <div class="d"><a style="--k:#2F6B4C" href="${h}" target="_blank" rel="noopener">Tahtada aç<small>Tarayıcıda açılır</small></a><a style="--k:#274D83" href="${h}" download="${tam} (akıllı tahta).html">İndir<small>${hm} MB</small></a><button type="button" style="--k:#6B4A86" data-paylas="${tam} · Ders Sunumu" data-yer="#${id}">Paylaş<small>Bağlantı gönder</small></button></div></article>`}
 let onceki='';
 function dugme(yer,liste,secili,adres,ust,renk){const e=$(yer),im=liste.map(adres).join();e.classList.toggle('yeni',e.dataset.im!==im);e.dataset.im=im;e.style.setProperty('--n',liste.length);e.classList.toggle('bes',liste.length===5);e.classList.toggle('acik',!!secili&&liste.length>1);
@@ -85,7 +96,7 @@ function dallar(){const A=$('agac').getBoundingClientRect(),o=[];for(const [u,a]
  let d=`M${x} ${y}V${m}`;for(const k of c)d+=`M${x} ${m}H${Math.round(k.offsetLeft+$(a).offsetLeft+k.offsetWidth/2)}V${$(a).offsetTop+k.offsetTop+2}`;o.push(`<path${yn} stroke="${renk}" d="${d}"/>`)}$('dal').innerHTML=o.join('')}
 function goster(){const h=location.hash.slice(1),d=[...DERSLER].sort((a,b)=>b.k.length-a.k.length).find(x=>h===x.k||h.startsWith(x.k+'-')),km=KADEME.find(x=>x.k===(d?d.kd:h)),no=d&&parseInt(h.slice(d.k.length+1)),s=d&&d.siniflar.find(x=>parseInt(x.n)===no),dl=km?DERSLER.filter(x=>x.kd===km.k):[];
  dugme('kademe',KADEME,km,x=>x.k,'basla',x=>x.c);dugme('ders',dl,d,x=>x.k,km&&km.k,x=>x.c);dugme('snf',d?d.siniflar:[],s,x=>d.k+'-'+parseInt(x.n),d&&d.k,()=>d.c);
- $('yon').textContent=!km?'Ortaokul ya da Lise’ye dokunun':!d?'Dersi seçin':!s?(/sinif/.test(d.siniflar[0].n)?'Sınıfı seçin':/kitap/.test(d.siniflar[0].n)?'Kitabı seçin':'Düzeyi seçin'):dolu(s)?'Üniteyi seçin':'Başka bir dal seçebilirsiniz';
+ $('yon').textContent=!km?'Ortaokul ya da Lise’ye dokunun':!d?'Dersi seçin':!s?(/sinif/.test(d.siniflar[0].n)?'Sınıfı seçin':/kitap/.test(d.siniflar[0].n)?'Kitabı seçin':'Düzeyi seçin'):dolu(s)?(d.k==='ahlak'?'Temayı seçin':'Üniteyi seçin'):'Başka bir dal seçebilirsiniz';
  $('bilgi').hidden=!(s&&dolu(s));
  $('liste').innerHTML=!s?'':`<section class="sinif" id="${d.k}-${parseInt(s.n)}" style="--c:${d.c}"><h2>${/sinif/.test(s.n)?s.ad+' '+(d.b||d.ad):d.ad+', '+s.ad}</h2>${dolu(s)?`<div class="gr">${s.unite.map(u=>kart(d,s,u)).join('')}</div>`:'<p class="yok">Bu sunumlar hazırlanıyor. Tamamlandıkça buraya eklenecek.</p>'}</section>`;
  dallar();const e=/-\d+-\d+$/.test(h)&&$(h);if(e){e.classList.add('sec0');setTimeout(()=>e.scrollIntoView({block:'center'}),60)}
