@@ -16,6 +16,7 @@ Mehmet Ali Sukas'ın tüm ders materyallerinin ortak ana sayfası: https://mehme
 | Soru Atölyesi | bu depoda: [soru-atolyesi/](soru-atolyesi/) |
 | Hac ve Umre: 3 Boyutlu Gezi | bu depoda: [hac-umre/](hac-umre/) |
 | İstanbul Camileri: 3 Boyutlu Gezi | bu depoda: [istanbul-camileri/](istanbul-camileri/) |
+| Kale'm Ailem | bu depoda: [kalem-ailem/](kalem-ailem/) (6 tema: 12 etkinlik kâğıdı, 6 pano seti, 6 HTML sunum, yıllık takvim) |
 | Özel Gün Videoları | bu depoda: [ozel-gun-videolari/](ozel-gun-videolari/) (video dosyaları dkab-etkinlik-setleri/kandil içinde) |
 | Takip Çizelgeleri ve Evraklar | bu depoda: [cizelge/](cizelge/) (9 grup, 108 form) |
 
