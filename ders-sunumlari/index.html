@@ -61,13 +61,37 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24p
 const KADEME=[{k:'ortaokul',ad:'Ortaokul',c:'#2F6B4C'},{k:'lise',ad:'Lise',c:'#323F85'}];
 const bos=(...x)=>x.map(ad=>({n:parseInt(ad)+'-sinif',ad,unite:[]}));
 const DERSLER=[
- {k:'dkab',kd:'ortaokul',ad:'Din Kültürü',b:'Din Kültürü ve Ahlak Bilgisi',c:'#2F6B4C',siniflar:[...bos('4. Sınıf'),
+ {k:'dkab',kd:'ortaokul',ad:'Din Kültürü',b:'Din Kültürü ve Ahlak Bilgisi',c:'#2F6B4C',siniflar:[
+  {n:'4-sinif',ad:'4. Sınıf',unite:[
+   [1,'Günlük Hayattaki Dinî İfadeler',52,'4-Sinif-1-Unite-Gunluk-Hayattaki-Dini-Ifadeler','Selamlaşma, günlük konuşmalarda ve dualarda dinî ifadeler, Sübhâneke',23],
+   [2,'İslam’ı Tanıyalım',54,'4-Sinif-2-Unite-Islami-Taniyalim','İnanç esasları, İslam’ın şartları, Kur’an-ı Kerim ve Âmentü',25],
+   [3,'Güzel Ahlak',50,'4-Sinif-3-Unite-Guzel-Ahlak','Din güzel ahlaktır, insanlara karşı sevgi ve saygı, Fâtiha suresi',23],
+   [4,'Hz. Muhammed’i Tanıyalım',54,'4-Sinif-4-Unite-Hz-Muhammedi-Taniyalim','Doğduğu çevre, ailesi, çocukluğu, gençliği, Salli ve Barik duaları',25],
+   [5,'Din ve Temizlik',48,'4-Sinif-5-Unite-Din-ve-Temizlik','İslam ve temizlik, bedenimiz, evimiz, okulumuz ve çevremiz',18]]},
   {n:'5-sinif',ad:'5. Sınıf',unite:[
    [1,'Allah İnancı',51,'5-Sinif-1-Unite-Allah-Inanci','Evrendeki düzen, tevhit, güzel isimler ve İhlâs suresi',23],
    [2,'Namaz',46,'5-Sinif-2-Unite-Namaz','Namazın anlamı, kılınışı, kazandırdıkları ve Tahiyyat duası',21],
    [3,'Kur’an-ı Kerim',50,'5-Sinif-3-Unite-Kuran-i-Kerim','Kur’an’ın iç düzeni, temel özellikleri, ana konuları ve Kevser suresi',22],
    [4,'Peygamber Kıssaları',51,'5-Sinif-4-Unite-Peygamber-Kissalari','Allah’ın elçileri, kıssalardan öğütler ve Kureyş suresi',24],
-   [5,'Mimarimizde Dinî Motifler',54,'5-Sinif-5-Unite-Mimarimizde-Dini-Motifler','Dinin mimariye etkisi, caminin bölümleri ve cami örnekleri',24]]},...bos('6. Sınıf','7. Sınıf','8. Sınıf')]},
+   [5,'Mimarimizde Dinî Motifler',54,'5-Sinif-5-Unite-Mimarimizde-Dini-Motifler','Dinin mimariye etkisi, caminin bölümleri ve cami örnekleri',24]]},
+  {n:'6-sinif',ad:'6. Sınıf',unite:[
+   [1,'Peygamber ve İlahi Kitap İnancı',56,'6-Sinif-1-Unite-Peygamber-ve-Ilahi-Kitap-Inanci','Peygamberlerin özellikleri, vahiy, ilahi kitaplar ve Felak suresi',22],
+   [2,'Ramazan ve Oruç',48,'6-Sinif-2-Unite-Ramazan-ve-Oruc','Ramazan ve Kur’an, oruç ibadeti, kazandırdıkları ve iftar duası',20],
+   [3,'Ahlaki Davranışlar',55,'6-Sinif-3-Unite-Ahlaki-Davranislar','Doğruluk, merhamet, adap ve nezaket, vatan sevgisi, Kunut duaları',22],
+   [4,'Peygamberliğinden Önce Hz. Muhammed',50,'6-Sinif-4-Unite-Peygamberliginden-Once-Hz-Muhammed','Doğduğu çevre, ailesi, çocukluğu, gençlik yılları ve Fil suresi',21],
+   [5,'Kültürümüzdeki Dinî Motifler',44,'6-Sinif-5-Unite-Kulturumuzdeki-Dini-Motifler','Geleneğimizde, edebiyatımızda ve musikimizde dinin izleri',19]]},
+  {n:'7-sinif',ad:'7. Sınıf',unite:[
+   [1,'Melek ve Ahiret İnancı',50,'7-Sinif-1-Unite-Melek-ve-Ahiret-Inanci','Varlıklar âlemi, dünya ve ahiret hayatı, Nâs suresi',7],
+   [2,'Hac, Umre ve Kurban',52,'7-Sinif-2-Unite-Hac-Umre-ve-Kurban','Hac ve umre, kurban ibadeti, kültürümüzdeki yeri, Kâfirûn suresi',9],
+   [3,'İslam Düşüncesinde Yorumlar',49,'7-Sinif-3-Unite-Islam-Dusuncesinde-Yorumlar','Yorum farklılıkları, tasavvufi yorumlar, Alevilik Bektaşilik',5],
+   [4,'Peygamber Olarak Hz. Muhammed',52,'7-Sinif-4-Unite-Peygamber-Olarak-Hz-Muhammed','Mekke Dönemi, Hicret, Medine Dönemi ve Nasr suresi',7],
+   [5,'Yaşayan Dünya Dinleri',47,'7-Sinif-5-Unite-Yasayan-Dunya-Dinleri','Yahudilik, Hristiyanlık, Hinduizm ve Budizm',4]]},
+  {n:'8-sinif',ad:'8. Sınıf',unite:[
+   [1,'Kader İnancı',57,'8-Sinif-1-Unite-Kader-Inanci','Evrendeki ölçü, irade ve sorumluluk, tevekkül, Ayetelkürsi',8],
+   [2,'Zekât ve Sadaka',56,'8-Sinif-2-Unite-Zekat-ve-Sadaka','Paylaşma, zekât, infak ve sadaka, Hz. Şuayb ve Mâûn suresi',8],
+   [3,'Din ve Hayat',52,'8-Sinif-3-Unite-Din-ve-Hayat','Din, birey ve toplum, dinin gayesi, Hz. Yusuf ve Asr suresi',6],
+   [4,'Hz. Muhammed’in Örnekliği',52,'8-Sinif-4-Unite-Hz-Muhammedin-Ornekligi','Doğruluk, merhamet, istişare, cesaret, insana değer, Kureyş suresi',7],
+   [5,'Kur’an-ı Kerim ve Özellikleri',49,'8-Sinif-5-Unite-Kuran-i-Kerim-ve-Ozellikleri','Temel kaynaklar, Kur’an’ın konuları ve özellikleri, Hz. Nuh',5]]}]},
  {k:'siyer',kd:'ortaokul',ad:'Peygamberimizin Hayatı',et:'Siyer',c:'#8A5A1E',siniflar:[
   {n:'5-sinif',ad:'5. Sınıf',unite:[
    [1,'Çocukluk Yıllarında Peygamberimiz',67,'5-Sinif-Siyer-1-Unite-Cocukluk-Yillarinda-Peygamberimiz','Doğduğu çevre, doğumu ve çocukluğu',30],
