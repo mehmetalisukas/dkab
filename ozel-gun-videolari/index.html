@@ -22,10 +22,12 @@ main{flex:1;width:100%;max-width:1060px;margin:0 auto;padding:26px 16px 40px}
 .d small{font-weight:600;font-size:.82rem}.d :active{transform:translateY(4px);box-shadow:none}.d :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24px;border-top:1px solid var(--line);background:#fbfaf7}footer b{color:var(--ink)}
 @media(max-width:700px){.d{grid-template-columns:1fr}.v{padding:18px 14px}}
+#git{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 24px}#git a{display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px 10px;border-radius:14px;background:#fff;border:2px solid var(--c);color:var(--c);font-weight:800;text-align:center;text-decoration:none}#git a:hover{background:var(--c);color:#fff}
+@media(max-width:700px){#git{grid-template-columns:1fr 1fr}}
 </style><link rel="stylesheet" href="/dkab/ortak/tasarim.css">
 </head><body>
 <header><img alt="" width="92" height="92" src="/dkab/ortak/simge/ozel-gun.webp"><h1>Özel Gün Videoları</h1><p>Kandiller ve özel günler için sınıfta izletilecek sesli anlatımlar</p></header>
-<main id="liste"></main>
+<main><nav id="git" aria-label="Videolar"></nav><div id="liste"></div></main>
 <footer>Hazırlayan <b>Mehmet Ali Sukas</b> · DKAB Öğretmeni</footer>
 <script>
 // Yeni video için listeye bir satır ekleyin; en yakın özel gün üstte dursun. tahta isteğe bağlıdır.
@@ -33,12 +35,33 @@ const KN='/dkab-etkinlik-setleri/kandil/';
 const VIDEOLAR=[
  {k:'mirac',ad:'Miraç Kandili: Göğe Yükseliş',tarih:'4 Ocak 2027 Pazartesi gecesi · 6 dk 22 sn',
   ac:'Hüzün Yılı, haritada Mekke’den Kudüs’e İsrâ yolculuğu, Miraç ve üç hediyesi, Hz. Ebû Bekir’in tasdiki. Sonunda düşünme süreli üç soru var.',
-  video:KN+'Mirac-Goge-Yukselis-Sesli-Video.mp4',kapak:KN+'onizleme/mirac-video.jpg',dosya:'Miraç - Göğe Yükseliş (video).mp4',mb:'63 MB',
-  tahta:KN+'Mirac-Goge-Yukselis-Akilli-Tahta.html'}
+  video:KN+'Mirac-Goge-Yukselis-Sesli-Video.mp4',kapak:KN+'onizleme/mirac-video.jpg',dosya:'Miraç - Göğe Yükseliş (video).mp4',mb:'52 MB',
+  tahta:KN+'Mirac-Goge-Yukselis-Akilli-Tahta.html'},
+ {k:'berat',ad:'Berat Kandili: Hafifleyen Kalp',tarih:'22 Ocak 2027 Cuma gecesi · 5 dk 50 sn',
+  ac:'Kalbimizi ağırlaştıran yükler, tövbenin dört adımı, kul hakkı, affetmek ve kıblenin değişmesi. Sonunda düşünme süreli üç soru var.',
+  video:'Berat-Hafifleyen-Kalp.mp4',kapak:'kapak/berat.jpg',dosya:'Berat - Hafifleyen Kalp (video).mp4',mb:'49 MB',
+  tahta:'Berat-Hafifleyen-Kalp-Akilli-Tahta.html'},
+ {k:'ramazan',ad:'Ramazan: Kapıyı Çalan Misafir',tarih:'8 Şubat 2027 Pazartesi, Ramazan’ın ilk günü · 5 dk 48 sn',
+  ac:'Hilal, sahur ve davul, iftar sofrası, pide, mahya, mukabele, Karagöz ve zimem defteriyle Ramazan geleneklerimiz. Sonunda düşünme süreli üç soru var.',
+  video:'Ramazan-Kapiyi-Calan-Misafir.mp4',kapak:'kapak/ramazan.jpg',dosya:'Ramazan - Kapıyı Çalan Misafir (video).mp4',mb:'46 MB',
+  tahta:'Ramazan-Kapiyi-Calan-Misafir-Akilli-Tahta.html'},
+ {k:'kadir',ad:'Kadir Gecesi: Bir Ömürlük Gece',tarih:'5 Mart 2027 Cuma gecesi · 5 dk 25 sn',
+  ac:'Hira’daki ilk vahiy, Kadr suresi, bin aydan hayırlı gece ve Peygamberimizin son on geceyi ihyası. Sonunda düşünme süreli üç soru var.',
+  video:'Kadir-Gecesi-Bir-Omurluk-Gece.mp4',kapak:'kapak/kadir.jpg',dosya:'Kadir Gecesi - Bir Ömürlük Gece (video).mp4',mb:'40 MB',
+  tahta:'Kadir-Gecesi-Bir-Omurluk-Gece-Akilli-Tahta.html'},
+ {k:'istiklal',ad:'İstiklâl Marşı: Milletin Şiiri',tarih:'12 Mart 2027 Cuma · 5 dk 29 sn',
+  ac:'Mehmet Âkif Ersoy, Millî Mücadele günleri ve İstiklâl Marşı’nın yazılıp kabul edilişi. Sonunda düşünme süreli üç soru var.',
+  video:'Istiklal-Marsi-Milletin-Siiri.mp4',kapak:'kapak/istiklal.jpg',dosya:'İstiklâl Marşı - Milletin Şiiri (video).mp4',mb:'38 MB',
+  tahta:'Istiklal-Marsi-Milletin-Siiri-Akilli-Tahta.html'},
+ {k:'canakkale',ad:'Çanakkale: Geçilmeyen Boğaz',tarih:'18 Mart 2027 Perşembe · 5 dk 11 sn',
+  ac:'18 Mart 1915, Boğaz’daki savunma, Nusret’in mayınları, Seyit Onbaşı ve siperlerdeki kardeşlik. Sonunda düşünme süreli üç soru var.',
+  video:'Canakkale-Gecilmeyen-Bogaz.mp4',kapak:'kapak/canakkale.jpg',dosya:'Çanakkale - Geçilmeyen Boğaz (video).mp4',mb:'36 MB',
+  tahta:'Canakkale-Gecilmeyen-Bogaz-Akilli-Tahta.html'}
 ];
 document.getElementById('liste').innerHTML=VIDEOLAR.map(v=>`<section class="v" id="${v.k}"><h2>${v.ad}</h2><p class="t">${v.tarih}</p><p class="a">${v.ac}</p>
 <video controls playsinline preload="none" poster="${v.kapak}" src="${v.video}"></video>
-<div class="d"><a style="--k:#274D83" href="${v.video}" download="${v.dosya}" data-sayac="indir">Videoyu indir<small>MP4 · ${v.mb}</small></a>${v.tahta?`<a style="--k:#2F6B4C" href="${v.tahta}" target="_blank" rel="noopener">Akıllı tahtada aç<small>Sahne atlama, altyazı, cevap düğmesi</small></a>`:''}<button type="button" style="--k:#8A2F5B" data-paylas="${v.ad}">Paylaş<small>Bağlantıyı gönderin</small></button></div></section>`).join('');
+<div class="d"><a style="--k:#274D83" href="${v.video}" download="${v.dosya}" data-sayac="indir">Videoyu indir<small>MP4 · ${v.mb}</small></a>${v.tahta?`<a style="--k:#2F6B4C" href="${v.tahta}" target="_blank" rel="noopener">Akıllı tahtada aç<small>Sahne atlama, altyazı, cevap düğmesi</small></a>`:''}<button type="button" style="--k:#8A2F5B" data-paylas="${v.ad}" data-yer="#${v.k}">Paylaş<small>Bağlantıyı gönderin</small></button></div></section>`).join('');
+document.getElementById('git').innerHTML=VIDEOLAR.map(v=>`<a href="#${v.k}">${v.ad.split(':')[0]}</a>`).join('');
 // Aynı anda tek video oynasın
 document.addEventListener('play',e=>document.querySelectorAll('video').forEach(x=>x!==e.target&&x.pause()),true);
 if(location.hash){const h=document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView()}
