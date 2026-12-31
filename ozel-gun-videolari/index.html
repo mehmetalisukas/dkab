@@ -23,8 +23,7 @@ main{flex:1;width:100%;max-width:1060px;margin:0 auto;padding:26px 16px 40px}
 footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24px;border-top:1px solid var(--line);background:#fbfaf7}footer b{color:var(--ink)}
 @media(max-width:700px){.d{grid-template-columns:1fr}.v{padding:18px 14px}}
 #git{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 24px}#git a{display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px 10px;border-radius:14px;background:#fff;border:2px solid var(--c);color:var(--c);font-weight:800;text-align:center;text-decoration:none}#git a:hover{background:var(--c);color:#fff}
-@media(min-width:701px){#git a:last-child:nth-child(3n+1){grid-column:2}}
-@media(max-width:700px){#git{grid-template-columns:1fr 1fr}#git a:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:700px){#git{grid-template-columns:1fr 1fr}}
 </style><link rel="stylesheet" href="/dkab/ortak/tasarim.css">
 </head><body>
 <header><img alt="" width="92" height="92" src="/dkab/ortak/simge/ozel-gun.webp"><h1>Özel Gün Videoları</h1><p>Kandiller ve özel günler için sınıfta izletilecek sesli anlatımlar</p></header>
@@ -57,11 +56,7 @@ const VIDEOLAR=[
  {k:'canakkale',ad:'Çanakkale: Geçilmeyen Boğaz',tarih:'18 Mart 2027 Perşembe · 5 dk 14 sn',
   ac:'18 Mart 1915, Boğaz’daki savunma, Nusret’in mayınları, Seyit Onbaşı ve siperlerdeki kardeşlik. Sonunda düşünme süreli üç soru var.',
   video:'Canakkale-Gecilmeyen-Bogaz.mp4',kapak:'kapak/canakkale.jpg',dosya:'Çanakkale - Geçilmeyen Boğaz (video).mp4',mb:'37 MB',
-  tahta:'Canakkale-Gecilmeyen-Bogaz-Akilli-Tahta.html'},
- {k:'nisan23',ad:'23 Nisan: Bir Kiremit, Bir Lamba',tarih:'23 Nisan 2027 Cuma · 5 dk',
-  ac:'İşgal günleri, Ankaralıların damlarından söktüğü kiremitler, okul sıraları, gaz lambası ve Meclis’in dualarla açılışı. Sonunda düşünme süreli üç soru var.',
-  video:'23-Nisan-Bir-Kiremit-Bir-Lamba.mp4',kapak:'kapak/nisan23.jpg',dosya:'23 Nisan - Bir Kiremit, Bir Lamba (video).mp4',mb:'40 MB',
-  tahta:'23-Nisan-Bir-Kiremit-Bir-Lamba-Akilli-Tahta.html'}
+  tahta:'Canakkale-Gecilmeyen-Bogaz-Akilli-Tahta.html'}
 ];
 document.getElementById('liste').innerHTML=VIDEOLAR.map(v=>`<section class="v" id="${v.k}"><h2>${v.ad}</h2><p class="t">${v.tarih}</p><p class="a">${v.ac}</p>
 <video controls playsinline preload="none" poster="${v.kapak}" src="${v.video}"></video>
