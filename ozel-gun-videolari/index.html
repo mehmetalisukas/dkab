@@ -22,7 +22,7 @@ main{flex:1;width:100%;max-width:1060px;margin:0 auto;padding:26px 16px 40px}
 .d small{font-weight:600;font-size:.82rem}.d :active{transform:translateY(4px);box-shadow:none}.d :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24px;border-top:1px solid var(--line);background:#fbfaf7}footer b{color:var(--ink)}
 @media(max-width:700px){.d{grid-template-columns:1fr}.v{padding:18px 14px}}
-#git{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 24px}#git a{display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px 10px;border-radius:14px;background:#fff;border:2px solid var(--c);color:var(--c);font-weight:800;text-align:center;text-decoration:none}#git a:hover{background:var(--c);color:#fff}
+#git{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 24px}#git a{display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px 10px;border-radius:14px;background:#fff;border:2px solid var(--c);color:var(--c);font-weight:800;text-align:center;text-decoration:none}#git a:hover{background:var(--c);color:#fff}
 @media(max-width:700px){#git{grid-template-columns:1fr 1fr}}
 </style><link rel="stylesheet" href="/dkab/ortak/tasarim.css">
 </head><body>
@@ -33,6 +33,10 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24p
 // Yeni video için listeye bir satır ekleyin; en yakın özel gün üstte dursun. tahta isteğe bağlıdır.
 const KN='/dkab-etkinlik-setleri/kandil/';
 const VIDEOLAR=[
+ {k:'ucaylar',ad:'Üç Aylar: Gönül Bahçesi',tarih:'Recep 10 Aralık 2026’da başladı · 5 dk 33 sn',
+  ac:'Recep, Şaban ve Ramazan bir bahçe gibi: ekmek, sulamak, toplamak. Surre alayı, cerre çıkan talebeler, kandiller ve sofralar. Sonunda düşünme süreli üç soru var.',
+  video:'Uc-Aylar-Gonul-Bahcesi.mp4',kapak:'kapak/ucaylar.jpg',dosya:'Üç Aylar - Gönül Bahçesi (video).mp4',mb:'58 MB',
+  tahta:'Uc-Aylar-Gonul-Bahcesi-Akilli-Tahta.html'},
  {k:'mirac',ad:'Miraç Kandili: Göğe Yükseliş',tarih:'4 Ocak 2027 Pazartesi gecesi · 6 dk 22 sn',
   ac:'Hüzün Yılı, haritada Mekke’den Kudüs’e İsrâ yolculuğu, Miraç ve üç hediyesi, Hz. Ebû Bekir’in tasdiki. Sonunda düşünme süreli üç soru var.',
   video:KN+'Mirac-Goge-Yukselis-Sesli-Video.mp4',kapak:KN+'onizleme/mirac-video.jpg',dosya:'Miraç - Göğe Yükseliş (video).mp4',mb:'52 MB',
@@ -56,7 +60,11 @@ const VIDEOLAR=[
  {k:'canakkale',ad:'Çanakkale: Geçilmeyen Boğaz',tarih:'18 Mart 2027 Perşembe · 5 dk 14 sn',
   ac:'18 Mart 1915, Boğaz’daki savunma, Nusret’in mayınları, Seyit Onbaşı ve siperlerdeki kardeşlik. Sonunda düşünme süreli üç soru var.',
   video:'Canakkale-Gecilmeyen-Bogaz.mp4',kapak:'kapak/canakkale.jpg',dosya:'Çanakkale - Geçilmeyen Boğaz (video).mp4',mb:'37 MB',
-  tahta:'Canakkale-Gecilmeyen-Bogaz-Akilli-Tahta.html'}
+  tahta:'Canakkale-Gecilmeyen-Bogaz-Akilli-Tahta.html'},
+ {k:'mevlid',ad:'Mevlid Kandili: Bir Gül Açıldı',tarih:'13 Ağustos 2027 Cuma gecesi · 5 dk 29 sn',
+  ac:'Peygamberimizin doğumu, çocukluğu, el-Emîn oluşu, Hacerülesved hakemliği, merhameti ve Süleyman Çelebi’nin Mevlid’i. Sonunda düşünme süreli üç soru var.',
+  video:'Mevlid-Kandili-Bir-Gul-Acildi.mp4',kapak:'kapak/mevlid.jpg',dosya:'Mevlid Kandili - Bir Gül Açıldı (video).mp4',mb:'48 MB',
+  tahta:'Mevlid-Kandili-Bir-Gul-Acildi-Akilli-Tahta.html'}
 ];
 document.getElementById('liste').innerHTML=VIDEOLAR.map(v=>`<section class="v" id="${v.k}"><h2>${v.ad}</h2><p class="t">${v.tarih}</p><p class="a">${v.ac}</p>
 <video controls playsinline preload="none" poster="${v.kapak}" src="${v.video}"></video>
