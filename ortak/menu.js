@@ -71,4 +71,27 @@
  var kj=document.createElement('script');kj.src='/dkab/ortak/kandil.js';document.head.appendChild(kj);
  /* Dosya önizleme (Kapat düğmeli) ve telefonda gerçek indirme */
  if(!window.__onizleme){var oj=document.createElement('script');oj.src='/dkab/ortak/onizleme.js';document.head.appendChild(oj);}
+ /* Tazelik: tarayıcı (en çok Safari) eski kopyayı açarsa sayfa kendini bir kez yeniler.
+    Sayfada bir şeye dokunulmuşsa yenilemez; her yeni yayın için en çok bir kez dener. */
+ (function(){
+  if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
+  var dok=0,son=0,adr=location.pathname+location.search;
+  ['input','pointerdown','keydown'].forEach(function(o){addEventListener(o,function(){dok=1;},{capture:true,passive:true});});
+  function bak(){
+   if(dok||Date.now()-son<60000)return;son=Date.now();
+   fetch(adr,{method:'HEAD',cache:'no-store'}).then(function(r){
+    var y=Date.parse(r.ok&&r.headers.get('last-modified')||''),b=Date.parse(document.lastModified),a='dkab-taze:'+adr;
+    if(!y||!b||y-b<3000||dok||sessionStorage.getItem(a)===String(y))return;
+    sessionStorage.setItem(a,y);
+    return fetch(adr,{cache:'reload'}).then(function(q){return q.text();}).then(function(){if(!dok)location.reload();});
+   }).catch(function(){});
+  }
+  bak();
+  addEventListener('pageshow',function(o){if(o.persisted){son=0;bak();}});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)bak();});
+  /* Oyun Atölyesi programı: bağlantıya sürüm numarası eklenir, eski sürüm açılmaz */
+  var oy=document.querySelectorAll('a[href="Oyun-Atolyesi.html"]');
+  if(oy.length)fetch('surum.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(v){
+   if(v&&+v.no)[].forEach.call(oy,function(x){x.href='Oyun-Atolyesi.html?v='+(+v.no);});}).catch(function(){});
+ })();
 })();
