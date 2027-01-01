@@ -85,6 +85,7 @@ function yerliIndir(url,ad){var a=document.createElement('a');a.href=url;a.downl
 function indir(url,ad){if(IOS)iosIndir(url,ad);else yerliIndir(url,ad);}
 
 /* ---------- Önizleme ---------- */
+function paylasAc(t,u){if(window.dkabPaylas){dkabPaylas(t,u);return;}var s=document.createElement('script');s.src='/dkab/ortak/paylas-kutu.js';s.onload=function(){dkabPaylas(t,u);};s.onerror=function(){if(navigator.share)navigator.share({url:u}).catch(function(){});else window.open('https://wa.me/?text='+encodeURIComponent(u),'_blank','noopener');};document.head.appendChild(s);}
 var oz,gv,ic,du,sy,acik=null,z=1,donus=null;
 function ozKur(){if(oz)return;
  oz=el('<div id="onz" role="dialog" aria-modal="true" aria-label="Dosya önizleme" hidden>'+
@@ -95,9 +96,7 @@ function ozKur(){if(oz)return;
  document.body.appendChild(oz);
  gv=oz.querySelector('.oz-gv');ic=oz.querySelector('.oz-ic');du=oz.querySelector('.oz-du');sy=oz.querySelector('.oz-sy');
  oz.querySelector('.oz-kp').onclick=kapat;
- oz.querySelector('.oz-py').onclick=function(){var t=acik.baslik,u=acik.url;
-  if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});return;}
-  window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener');};
+ oz.querySelector('.oz-py').onclick=function(){paylasAc(acik.baslik,acik.url);};
  oz.querySelector('.oz-in').onclick=function(){indir(acik.url,acik.ad);};
  oz.querySelector('.oz-by').onclick=function(){olcek(z*1.5);tazele();};
  oz.querySelector('.oz-kc').onclick=function(){olcek(z/1.5);tazele();};

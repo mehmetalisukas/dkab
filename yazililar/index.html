@@ -349,12 +349,11 @@ function payAc(b){if(!pay)payKur();
    var f=new File([bl],b.dataset.ad?b.dataset.ad+(i?'.pdf':'.png'):x[0].split('/').pop(),{type:x[1]});
    if(u===payU&&!pay.hidden&&navigator.canShare({files:[f]})){payF[i]=f;r[i].hidden=false;ps.hidden=false;}}).catch(function(){if(u===payU)bg.hidden=false;});});
 }
+function paylasAc(t,u){if(window.dkabPaylas){dkabPaylas(t,u);return;}var s=document.createElement('script');s.src='/dkab/ortak/paylas-kutu.js';s.onload=function(){dkabPaylas(t,u);};s.onerror=function(){if(navigator.share)navigator.share({url:u}).catch(function(){});else window.open('https://wa.me/?text='+encodeURIComponent(u),'_blank','noopener');};document.head.appendChild(s);}
 document.querySelectorAll('button.p').forEach(function(b){b.addEventListener('click',function(){
  var u=new URL(b.dataset.f,location.href).href,ti=b.dataset.t;
  if(b.dataset.r||b.dataset.g){payAc(b);return;}
- if(navigator.share){navigator.share({title:ti,text:ti,url:u}).catch(function(){});return;}
- if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast('Bağlantı kopyalandı');}).catch(function(){});}
- window.open('https://wa.me/?text='+encodeURIComponent(ti+' '+u),'_blank','noopener');
+ paylasAc(ti,u);
 });});
 (function(){
  var alias={'rehber':'dkab','kitapcik':'dkab','secmeli':''};

@@ -55,20 +55,23 @@
  var pb=ab.querySelector('.ab-p');
  if(!ev)ab.classList.add('ab-5');
  /* Paylaş: alt çubuktaki düğme bulunulan sayfayı, [data-paylas="ad"] düğmesi o programın sayfasını paylaşır. */
- function bildir(m){var t=document.createElement('div');t.id='py-not';t.setAttribute('role','status');t.textContent=m;bd.appendChild(t);setTimeout(function(){t.remove();},2600);}
- function paylas(t,u){
-  if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});return;}
-  function wa(){window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener');}
-  if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){bildir('Bağlantı kopyalandı');},wa);else wa();}
+ function paylas(t,u){if(window.dkabPaylas){dkabPaylas(t,u);return;}var s=document.createElement('script');s.src='/dkab/ortak/paylas-kutu.js';s.onload=function(){dkabPaylas(t,u);};s.onerror=function(){if(navigator.share)navigator.share({url:u}).catch(function(){});else window.open('https://wa.me/?text='+encodeURIComponent(u),'_blank','noopener');};document.head.appendChild(s);}
  function sayfaAdi(){var d=document.querySelector('[data-paylas]:not([data-yer])');if(d)return d.getAttribute('data-paylas');
   if(location.hash){var h=[].filter.call(document.querySelectorAll('main h2'),function(x){return x.offsetParent;})[0];if(h)return (ak?ak.ad+' · ':'')+h.textContent.trim();}
   return ak?'DKAB Materyalleri · '+ak.ad:document.title;}
  function sayfaUrl(){return location.origin+location.pathname+location.hash;}
  if(pb)pb.addEventListener('click',function(){if(ev)paylas('DKAB Ders Materyalleri',K+'dkab/');else paylas(sayfaAdi(),sayfaUrl());});
  document.addEventListener('click',function(k){var d=k.target.closest&&k.target.closest('[data-paylas]');if(d)paylas(d.getAttribute('data-paylas'),location.origin+location.pathname+(d.getAttribute('data-yer')||''));});
+ /* Sayfadaki bölüm karekodu (.kr): dokununca o bölümün paylaş penceresi açılır. */
+ document.querySelectorAll('.gp[id] .kr').forEach(function(x){var s=x.closest('.gp'),h=s.querySelector('h3');
+  x.style.cursor='pointer';x.tabIndex=0;x.setAttribute('role','button');x.setAttribute('aria-label','Bu bölümü paylaş');
+  function a(){paylas(h?h.textContent.trim():document.title,location.origin+location.pathname+'#'+s.id);}
+  x.addEventListener('click',a);x.addEventListener('keydown',function(k){if(k.key==='Enter'||k.key===' '){k.preventDefault();a();}});});
  ab.querySelector('.ab-y').addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
  /* Kandil haftası açılır penceresi (tarihi geçince kendiliğinden susar) */
  var kj=document.createElement('script');kj.src='/dkab/ortak/kandil.js';document.head.appendChild(kj);
+ /* Paylaş penceresi önceden yüklenir: dokununca beklemeden açılır. */
+ if(!window.dkabPaylas){var pj=document.createElement('script');pj.src='/dkab/ortak/paylas-kutu.js';document.head.appendChild(pj);}
  /* Dosya önizleme (Kapat düğmeli) ve telefonda gerçek indirme */
  if(!window.__onizleme){var oj=document.createElement('script');oj.src='/dkab/ortak/onizleme.js';document.head.appendChild(oj);}
  /* Tazelik: tarayıcı (en çok Safari) eski kopyayı açarsa sayfa kendini bir kez yeniler.

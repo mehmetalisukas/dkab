@@ -36,6 +36,7 @@
  // Paylaş: telefonda kendi paylaşım menüsü, yoksa WhatsApp ve kopyala düğmeleri. Bağlantı, indirme düğmesi olan Kandil sayfasına gider.
  function sec(){var s=d.querySelector('.kn-s');s.hidden=false;s.scrollIntoView({block:'nearest'});}
  d.querySelector('.kn-p').onclick=function(){
+  if(window.dkabPaylas){dkabPaylas(K.ad||'',K.sayfa);return;}
   if(navigator.share)navigator.share({url:K.sayfa}).catch(function(e){if(e&&e.name!=='AbortError')sec();});else sec();};
  d.querySelector('.kn-c').onclick=function(){var b=this;
   function ok(){b.textContent='✓ Kopyalandı';}
